@@ -17,7 +17,6 @@ O quebra-cabeça de 8 peças consiste em um tabuleiro 3x3 com oito peças numera
 1 2 3
 4 5 6
 7 8 _
-
 ```
 
 Toda a lógica de busca está sendo escrita do zero em Python, sem bibliotecas prontas para grafos ou algoritmos de busca, permitindo instrumentar e comparar o custo computacional de cada abordagem.
@@ -50,7 +49,7 @@ A modelagem foi definida em orientação a objetos para separar a representaçã
 | `BuscaLargura` | Implementação da Busca em Largura (BFS). |
 | `AEstrela` | Implementação do A* utilizando `f(n) = g(n) + h(n)`. |
 | `Resultado` | Armazenamento do caminho encontrado, contadores de nós e tempo gasto. |
-| `Interface` | Gerenciamento da interação no terminal de forma desacoplada da lógica de busca. |
+| `InterfaceTerminal` | Gerenciamento da interação no terminal de forma desacoplada da lógica de busca. |
 
 O diagrama de classes (UML) está disponível no diretório [`docs/`](https://github.com/MarcoM3l0/comparativo-busca-quebra-cabeca-8/blob/main/docs/diagrama_classes.png).
 
@@ -61,8 +60,10 @@ O diagrama de classes (UML) está disponível no diretório [`docs/`](https://gi
 ```text
 comparativo-busca-quebra-cabeca-8/
 ├── docs/
-│   └── definicao.pdf
+│   ├── definicao.pdf
+│   └── diagrama_classes.png
 ├── src/
+│   ├── __init__.py
 │   ├── busca.py
 │   ├── estado.py
 │   ├── heuristicas.py
@@ -72,12 +73,46 @@ comparativo-busca-quebra-cabeca-8/
 │   └── resultado.py
 ├── tests/
 │   └── test_hello.py
+├── .gitignore
+├── pytest.ini
 ├── README.md
 └── requirements.txt
-
 ```
 
 Os arquivos de código-fonte e testes serão preenchidos gradualmente ao longo das entregas.
+
+---
+
+## Instalação
+
+**Pré-requisitos:** Python 3.10 ou superior e Git.
+
+```bash
+# 1. Clonar o repositório
+git clone https://github.com/MarcoM3l0/comparativo-busca-quebra-cabeca-8.git
+cd comparativo-busca-quebra-cabeca-8
+
+# 2. Criar e ativar um ambiente virtual
+python -m venv .venv
+.venv\Scripts\activate
+
+# 3. Instalar as dependências
+pip install -r requirements.txt
+```
+
+## Execução
+
+```bash
+python -m src.main
+```
+
+Nesta etapa (Entrega 1), o programa apenas exibe uma mensagem de teste e a versão do Python, confirmando que o ambiente está configurado. As funcionalidades de busca serão adicionadas nas próximas entregas.
+
+## Testes
+
+```bash
+pytest
+```
 
 ---
 
