@@ -140,4 +140,3 @@ O núcleo dos algoritmos de busca e a modelagem do problema serão desenvolvidos
 ## Referências
 
 * RUSSELL, Stuart; NORVIG, Peter. *Inteligência Artificial: Uma Abordagem Moderna*. 4. ed. Rio de Janeiro: Elsevier.
-passar a impressão de que os algoritmos já estão prontos.
