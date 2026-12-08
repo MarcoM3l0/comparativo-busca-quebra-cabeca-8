@@ -7,6 +7,14 @@ class Estado:
 
     OBJETIVO_JOGO = (1, 2, 3, 4, 5, 6, 7, 8, 0)
     TAMANHO_TABULEIRO = 9
+    LADO_TABULEIRO = 3
+
+    MOVIMENTACAOES = {
+        "cima": (-1, 0),
+        "baixo": (1, 0),
+        "esquerda": (0, -1),
+        "direita": (0, 1),
+    }
 
     def __init__(self, tabuleiro):
         """Inicializa o estado do tabuleiro"""
@@ -32,6 +40,33 @@ class Estado:
     def eh_objetivo(self) -> bool:
         """Verifica se o estado atual é o objetivo do jogo."""
         return self._tabuleiro == self.OBJETIVO_JOGO
+
+    def sucessores(self) -> list:
+        """
+        Gera todas as configurações possíveis a partir do estado atual, movendo o espaço vazio.
+        """
+        pos_vazio = self.posicao_vazia()
+        linha_vazio, coluna_vazio = divmod(pos_vazio, self.LADO_TABULEIRO)
+        resultado = []
+
+        for acao, (d_linha, d_coluna) in self.MOVIMENTACAOES.items():
+            nova_linha = linha_vazio + d_linha
+            nova_coluna = coluna_vazio + d_coluna
+
+            if not (
+                0 <= nova_linha < self.LADO_TABULEIRO and 0 <= nova_coluna < self.LADO_TABULEIRO
+                ):
+                continue
+
+            destino = nova_linha * self.LADO_TABULEIRO + nova_coluna
+            novo_tabuleiro = list(self._tabuleiro)
+            novo_tabuleiro[pos_vazio], novo_tabuleiro[destino] = (
+                novo_tabuleiro[destino], novo_tabuleiro[pos_vazio]
+            )
+
+            resultado.append((acao, Estado(novo_tabuleiro)))
+
+        return resultado
 
     def __eq__(self, outro):
         if not isinstance(outro, Estado):

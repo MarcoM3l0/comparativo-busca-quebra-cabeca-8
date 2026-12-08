@@ -62,3 +62,54 @@ def test_str():
     estado = Estado((1, 2, 3, 4, 5, 6, 7, 8, 0))
     representacao_esperada = "1 2 3\n4 5 6\n7 8 _"
     assert str(estado) == representacao_esperada
+
+# Sucessores
+
+def _acoes(estado):
+    """Retorna as ações possíveis a partir do estado atual."""
+    return [acao for acao, _ in estado.sucessores()]
+
+
+def test_sucessores_vazio_canto():
+    """Testa os sucessores quando o espaço vazio está em um canto do tabuleiro."""
+    assert _acoes(Estado((1, 2, 3, 4, 5, 6, 7, 8, 0))) == ["cima", "esquerda"]
+    assert _acoes(Estado((0, 1, 2, 3, 4, 5, 6, 7, 8))) == ["baixo", "direita"]
+
+
+def test_sucessores_vazio_borda():
+    """Testa os sucessores quando o espaço vazio está em uma borda do tabuleiro."""
+    assert _acoes(Estado((1, 0, 2, 3, 4, 5, 6, 7, 8))) == ["baixo", "esquerda", "direita"]
+
+
+def test_sucessores_vazio_centro():
+    """Testa os sucessores quando o espaço vazio está no centro do tabuleiro."""
+    estado = Estado((1, 2, 3, 4, 0, 5, 6, 7, 8))
+    assert _acoes(estado) == ["cima", "baixo", "esquerda", "direita"]
+
+def test_sucessores_tabuleiros_esperados():
+    """Testa se os sucessores geram os tabuleiros esperados."""
+    estado = Estado((1, 2, 3, 4, 0, 5, 6, 7, 8))
+    esperado = {
+        "cima": (1, 0, 3, 4, 2, 5, 6, 7, 8),
+        "baixo": (1, 2, 3, 4, 7, 5, 6, 0, 8),
+        "esquerda": (1, 2, 3, 0, 4, 5, 6, 7, 8),
+        "direita": (1, 2, 3, 4, 5, 0, 6, 7, 8),
+    }
+    obtido = {acao: s.tabuleiro for acao, s in estado.sucessores()}
+    assert obtido == esperado
+
+
+def test_sucessores_nao_altera_original():
+    """Testa se a função `sucessores` não altera o estado original."""
+    estado = Estado((1, 2, 3, 4, 0, 5, 6, 7, 8))
+    estado.sucessores()
+    assert estado.tabuleiro == (1, 2, 3, 4, 0, 5, 6, 7, 8)
+
+
+def test_sucessores_reversibilidade():
+    """Testa a reversibilidade dos sucessores."""
+    oposta = {"cima": "baixo", "baixo": "cima", "esquerda": "direita", "direita": "esquerda"}
+    estado = Estado((1, 2, 3, 4, 0, 5, 6, 7, 8))
+    for acao, filho in estado.sucessores():
+        voltas = dict(filho.sucessores())
+        assert voltas[oposta[acao]] == estado
