@@ -5,7 +5,7 @@ Repositório do projeto final da disciplina de Inteligência Artificial (IFS –
 - **Instituição:** Instituto Federal de Sergipe (IFS) – Campus Itabaiana (CCOMP)
 - **Disciplina:** Inteligência Artificial
 - **Autores:** José Marco Melo Nascimento
-- **Status:** Em desenvolvimento (Entrega 1 – Definição e ambiente)
+- **Status:** Em desenvolvimento (Entrega 2 – Protótipo 1: classes base)
 
 ---
 
@@ -36,20 +36,20 @@ Toda a lógica de busca está sendo escrita do zero em Python, sem bibliotecas p
 
 ## Arquitetura planejada
 
-A modelagem foi definida em orientação a objetos para separar a representação do problema, os algoritmos e a entrada/saída no terminal (classes a serem implementadas a partir da Entrega 2):
+A modelagem foi definida em orientação a objetos para separar a representação do problema, os algoritmos e a entrada/saída no terminal (`Estado`, `No` e `Resultado` implementadas na Entrega 2; as demais previstas para a Entrega 3):
 
-| Classe | Papel no sistema |
-| --- | --- |
-| `Estado` | Configuração do tabuleiro, geração de sucessores, teste de objetivo e verificação de solvabilidade. |
-| `No` | Nó da árvore de busca (`estado`, `pai`, `acao` e custo acumulado `g`). |
-| `Heuristica` | Classe base abstrata que define o contrato `calcular(estado) -> int`. |
-| `PecasForaDoLugar` | Heurística que conta quantas peças estão fora de suas posições finais. |
-| `DistanciaManhattan` | Heurística que soma a distância ortogonal de cada peça até sua posição objetivo. |
-| `AlgoritmoBusca` | Classe base abstrata com a interface `resolver(estado_inicial) -> Resultado`. |
-| `BuscaLargura` | Implementação da Busca em Largura (BFS). |
-| `AEstrela` | Implementação do A* utilizando `f(n) = g(n) + h(n)`. |
-| `Resultado` | Armazenamento do caminho encontrado, contadores de nós e tempo gasto. |
-| `InterfaceTerminal` | Gerenciamento da interação no terminal de forma desacoplada da lógica de busca. |
+| Classe | Papel no sistema | Situação |
+| --- | --- | --- |
+| `Estado` | Configuração do tabuleiro, geração de sucessores, teste de objetivo e verificação de solvabilidade. | Implementada |
+| `No` | Nó da árvore de busca (`estado`, `pai`, `acao` e custo acumulado `g`). | Implementada |
+| `Resultado` | Armazenamento do caminho encontrado, contadores de nós e tempo gasto. | Implementada |
+| `Heuristica` | Classe base abstrata que define o contrato `calcular(estado) -> int`. | Entrega 3 |
+| `PecasForaDoLugar` | Heurística que conta quantas peças estão fora de suas posições finais. | Entrega 3 |
+| `DistanciaManhattan` | Heurística que soma a distância ortogonal de cada peça até sua posição objetivo. | Entrega 3 |
+| `AlgoritmoBusca` | Classe base abstrata com a interface `resolver(estado_inicial) -> Resultado`. | Entrega 3 |
+| `BuscaLargura` | Implementação da Busca em Largura (BFS). | Entrega 3 |
+| `AEstrela` | Implementação do A* utilizando `f(n) = g(n) + h(n)`. | Entrega 3 |
+| `InterfaceTerminal` | Gerenciamento da interação no terminal de forma desacoplada da lógica de busca. | Entrega 3 |
 
 O diagrama de classes (UML) está disponível no diretório [`docs/`](https://github.com/MarcoM3l0/comparativo-busca-quebra-cabeca-8/blob/main/docs/diagrama_classes.png).
 
@@ -60,7 +60,8 @@ O diagrama de classes (UML) está disponível no diretório [`docs/`](https://gi
 ```text
 comparativo-busca-quebra-cabeca-8/
 ├── docs/
-│   ├── definicao.pdf
+│   ├── Documento de Definição.pdf
+│   ├── diagrama_classes.puml
 │   └── diagrama_classes.png
 ├── src/
 │   ├── __init__.py
@@ -72,14 +73,18 @@ comparativo-busca-quebra-cabeca-8/
 │   ├── no.py
 │   └── resultado.py
 ├── tests/
-│   └── test_hello.py
+│   ├── __init__.py
+│   ├── test_estado.py
+│   ├── test_hello_word.py
+│   ├── test_no.py
+│   └── test_resultado.py
 ├── .gitignore
 ├── pytest.ini
 ├── README.md
 └── requirements.txt
 ```
 
-Os arquivos de código-fonte e testes serão preenchidos gradualmente ao longo das entregas.
+Os arquivos ainda ausentes (`busca.py`, `heuristicas.py`, `interface.py`) serão criados na Entrega 3.
 
 ---
 
@@ -106,7 +111,7 @@ pip install -r requirements.txt
 python -m src.main
 ```
 
-Nesta etapa (Entrega 1), o programa apenas exibe uma mensagem de teste e a versão do Python, confirmando que o ambiente está configurado. As funcionalidades de busca serão adicionadas nas próximas entregas.
+Nesta etapa, o programa ainda exibe apenas uma mensagem de teste e a versão do Python, confirmando que o ambiente está configurado. A execução das buscas e a interface serão adicionadas na Entrega 3.
 
 ## Testes
 
@@ -114,14 +119,23 @@ Nesta etapa (Entrega 1), o programa apenas exibe uma mensagem de teste e a vers�
 pytest
 ```
 
+Cobertura atual dos testes unitários:
+
+| Arquivo | O que valida |
+| --- | --- |
+| `test_estado.py` | Validação do tabuleiro, posição vazia, objetivo, igualdade/hash, `__str__`, sucessores, solvabilidade e geração aleatória. |
+| `test_no.py` | Reconstrução do caminho de ações e de estados, custo `g` e caminhos longos. |
+| `test_resultado.py` | Valores padrão, tamanho do caminho e resumo da execução. |
+| `test_hello.py` | Verificação do ambiente (Hello World). |
+
 ---
 
 ## Cronograma de entregas
 
 | Entrega | Data | Escopo | Status |
 | --- | --- | --- | --- |
-| 1 | 26/11/2026 | Definição do problema, UML e configuração do repositório | Em andamento |
-| 2 | 03/12/2026 | Classes base (`Estado`, `No`, `Resultado`) e testes iniciais | Pendente |
+| 1 | 26/11/2026 | Definição do problema, UML e configuração do repositório | Concluída |
+| 2 | 03/12/2026 | Classes base (`Estado`, `No`, `Resultado`) e testes iniciais | Concluída |
 | 3 | 10/12/2026 | Implementação de BFS, A*, heurísticas e testes ampliados | Pendente |
 | 4 | A confirmar | Refatoração, coleta de resultados, relatório e apresentação | Pendente |
 
