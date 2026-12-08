@@ -146,3 +146,43 @@ def test_aleatorio_sempre_valido_solucionavel():
 def test_aleatorio_mesma_semente_mesmo_estado():
     """Testa se a função `gerar_estado_aleatorio` retorna o mesmo estado para a mesma semente."""
     assert Estado.gerar_estado_aleatorio(semente=42) == Estado.gerar_estado_aleatorio(semente=42)
+
+# Criação a partir de string
+
+def test_string_valida():
+    """Testa a criação de um Estado a partir de uma string numérica válida."""
+    estado = Estado.de_string("123456780")
+    assert estado.tabuleiro == (1, 2, 3, 4, 5, 6, 7, 8, 0)
+
+
+def test_string_com_espacos_equivale():
+    """Testa se strings com e sem espaços produzem o mesmo Estado."""
+    assert Estado.de_string("1 2 3 4 5 6 7 8 0") == Estado.de_string("123456780")
+
+
+@pytest.mark.parametrize("invalido", [
+    "12345678a",     # letra
+    "1234567-0",     # símbolo
+    "",              # vazio
+    "12345678",      # curto
+    "1234567800",    # longo
+    "112345678",     # repetido
+    "123456789",     # contém 9
+])
+def test_string_rejeita_invalido(invalido):
+    """Testa se `de_string` rejeita strings com formato ou dígitos inválidos."""
+    with pytest.raises(ValueError):
+        Estado.de_string(invalido)
+
+
+@pytest.mark.parametrize("nao_texto", [None, [1, 2, 3, 4, 5, 6, 7, 8, 0], 123456780])
+def test_string_rejeita_nao_texto(nao_texto):
+    """Testa se `de_string` rejeita entradas que não sejam strings."""
+    with pytest.raises(ValueError):
+        Estado.de_string(nao_texto)
+
+
+def test_string_mensagem_informativa():
+    """Testa se a exceção lançada por `de_string` contém uma mensagem explicativa."""
+    with pytest.raises(ValueError, match="apenas dígitos"):
+        Estado.de_string("12345678a")

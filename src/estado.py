@@ -71,6 +71,19 @@ class Estado:
 
         return resultado
 
+    @staticmethod
+    def de_string(texto) -> "Estado":
+        """Cria um Estado a partir de um texto como '123456780'."""
+        if not isinstance(texto, str):
+            raise ValueError("Entrada inválida: o estado deve ser informado como texto.")
+
+        digitos = "".join(texto.split())
+
+        if not digitos.isascii() or not digitos.isdigit():
+            raise ValueError("Entrada inválida: use apenas dígitos de 0 a 8.")
+
+        return Estado(int(d) for d in digitos)
+
     def eh_solucionavel(self) -> bool:
         """
         Verifica se o estado atual é solucionável.
