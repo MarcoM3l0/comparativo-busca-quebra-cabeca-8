@@ -13,6 +13,7 @@ def _criar_cadeia():
 
 
 def test_raiz_valores_padrao():
+    """Testa a criação de um nó raiz com valores padrão."""
     raiz = No(Estado(Estado.OBJETIVO_JOGO))
     assert raiz.pai is None
     assert raiz.acao is None
@@ -22,12 +23,14 @@ def test_raiz_valores_padrao():
 
 
 def test_caminho_de_acoes_na_ordem():
-    raiz, filho, neto = _criar_cadeia()
+    """Testa a ordem das ações no caminho."""
+    _, filho, neto = _criar_cadeia()
     assert neto.caminho_acoes() == [filho.acao, neto.acao]
     assert filho.caminho_acoes() == [filho.acao]
 
 
 def test_caminho_de_estados_na_ordem():
+    """Testa a ordem dos estados no caminho."""
     raiz, filho, neto = _criar_cadeia()
     estados = neto.caminho_estados()
     assert estados == [raiz.estado, filho.estado, neto.estado]
@@ -36,6 +39,7 @@ def test_caminho_de_estados_na_ordem():
 
 
 def test_guarda_custo_e_pai():
+    """Testa se o nó guarda corretamente o custo do caminho e o nó pai."""
     raiz, filho, neto = _criar_cadeia()
     assert filho.pai is raiz
     assert neto.pai is filho
@@ -43,8 +47,11 @@ def test_guarda_custo_e_pai():
 
 
 def test_caminho_longo_sem_estouro_de_recursao():
+    """
+    Testa se o caminho de ações e estados funciona para uma cadeia longa sem estourar a recursão.
+    """
     no = No(Estado(Estado.OBJETIVO_JOGO))
-    for i in range(5000):
+    for _ in range(5000):
         no = No(no.estado, no, "cima", no.custo_caminho + 1)
     assert len(no.caminho_acoes()) == 5000
     assert len(no.caminho_estados()) == 5001
