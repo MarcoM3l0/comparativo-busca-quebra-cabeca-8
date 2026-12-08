@@ -33,9 +33,10 @@ def test_resumo():
     texto_resumo = resultado.resumo()
     assert "A* (Manhattan)" in texto_resumo
     assert "Solução com 12 ações de movimento." in texto_resumo
-    assert "Nos expandidos: 45" in texto_resumo
-    assert "Nos gerados: 80" in texto_resumo
-    assert "Tempo de execução: 0.0021" in texto_resumo
+    assert "expandidos: 45" in texto_resumo
+    assert "gerados: 80" in texto_resumo
+    assert "fronteira máx.: 0" in texto_resumo
+    assert "tempo: 0.0021 s" in texto_resumo
 
 def test_resumo_sem_solucao():
     """Verifica a formatação do resumo quando não há solução."""
