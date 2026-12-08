@@ -36,17 +36,17 @@ Toda a lógica de busca está sendo escrita do zero em Python, sem bibliotecas p
 
 ## Arquitetura planejada
 
-A modelagem foi definida em orientação a objetos para separar a representação do problema, os algoritmos e a entrada/saída no terminal (`Estado`, `No` e `Resultado` implementadas na Entrega 2; as demais previstas para a Entrega 3):
+A modelagem foi definida em orientação a objetos para separar a representação do problema, os algoritmos e a entrada/saída no terminal (`Estado`, `No`, `Resultado` e as interfaces `Heuristica` e `AlgoritmoBusca` na Entrega 2; as demais previstas para a Entrega 3):
 
 | Classe | Papel no sistema | Situação |
 | --- | --- | --- |
-| `Estado` | Configuração do tabuleiro, geração de sucessores, teste de objetivo e verificação de solvabilidade. | Implementada |
+| `Estado` | Configuração do tabuleiro, criação a partir de texto, geração de sucessores, teste de objetivo, verificação de solvabilidade e geração aleatória. | Implementada |
 | `No` | Nó da árvore de busca (`estado`, `pai`, `acao` e custo acumulado `g`). | Implementada |
-| `Resultado` | Armazenamento do caminho encontrado, contadores de nós e tempo gasto. | Implementada |
-| `Heuristica` | Classe base abstrata que define o contrato `calcular(estado) -> int`. | Entrega 3 |
+| `Resultado` | Armazenamento do caminho encontrado, contadores de nós, fronteira máxima e tempo gasto. | Implementada |
+| `Heuristica` | Classe base abstrata que define o contrato `calcular(estado) -> int`. | Interface implementada |
 | `PecasForaDoLugar` | Heurística que conta quantas peças estão fora de suas posições finais. | Entrega 3 |
 | `DistanciaManhattan` | Heurística que soma a distância ortogonal de cada peça até sua posição objetivo. | Entrega 3 |
-| `AlgoritmoBusca` | Classe base abstrata com a interface `resolver(estado_inicial) -> Resultado`. | Entrega 3 |
+| `AlgoritmoBusca` | Classe base abstrata com contadores de nós e o contrato `_buscar()`; `resolver(estado_inicial) -> Resultado` virá na Entrega 3. | Interface implementada |
 | `BuscaLargura` | Implementação da Busca em Largura (BFS). | Entrega 3 |
 | `AEstrela` | Implementação do A* utilizando `f(n) = g(n) + h(n)`. | Entrega 3 |
 | `InterfaceTerminal` | Gerenciamento da interação no terminal de forma desacoplada da lógica de busca. | Entrega 3 |
@@ -84,7 +84,7 @@ comparativo-busca-quebra-cabeca-8/
 └── requirements.txt
 ```
 
-Os arquivos ainda ausentes (`busca.py`, `heuristicas.py`, `interface.py`) serão criados na Entrega 3.
+Na Entrega 3, `busca.py` e `heuristicas.py` receberão as implementações concretas e `interface.py` será criado.
 
 ---
 
@@ -123,10 +123,11 @@ Cobertura atual dos testes unitários:
 
 | Arquivo | O que valida |
 | --- | --- |
-| `test_estado.py` | Validação do tabuleiro, posição vazia, objetivo, igualdade/hash, `__str__`, sucessores, solvabilidade e geração aleatória. |
+| `test_estado.py` | Validação do tabuleiro, criação a partir de texto, posição vazia, objetivo, igualdade/hash, `__str__`, sucessores, solvabilidade e geração aleatória. |
 | `test_no.py` | Reconstrução do caminho de ações e de estados, custo `g` e caminhos longos. |
-| `test_resultado.py` | Valores padrão, tamanho do caminho e resumo da execução. |
-| `test_hello.py` | Verificação do ambiente (Hello World). |
+| `test_resultado.py` | Valores padrão, tamanho do caminho, fronteira máxima e resumo da execução. |
+| `test_interfaces.py` | Classes abstratas não instanciáveis, subclasses concretas e reinício dos contadores. |
+| `test_hello_world.py` | Verificação do ambiente (Hello World). |
 
 ---
 
