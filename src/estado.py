@@ -2,6 +2,9 @@
 Module de estado do jogo de quebra-cabeça 8.
 """
 
+import random
+
+
 class Estado:
     """Configuração do tabuleiro do jogo de quebra-cabeça 8 3x3."""
 
@@ -67,6 +70,32 @@ class Estado:
             resultado.append((acao, Estado(novo_tabuleiro)))
 
         return resultado
+
+    def eh_solucionavel(self) -> bool:
+        """
+        Verifica se o estado atual é solucionável.
+        Um estado é solucionável se o número de inversões for par.
+        """
+        pecas = [p for p in self._tabuleiro if p != 0]
+        inversoes = sum(
+            1
+            for i in range(len(pecas))
+            for j in range(i + 1, len(pecas))
+            if pecas[i] > pecas[j]
+        )
+
+        return inversoes % 2 == 0
+
+    @staticmethod
+    def gerar_estado_aleatorio(semente=None) -> "Estado":
+        """Gera um estado aleatório solucionável do jogo de quebra-cabeça 8."""
+        gerador = random.Random(semente)
+        valores = list(range(Estado.TAMANHO_TABULEIRO))
+        while True:
+            gerador.shuffle(valores)
+            estado = Estado(valores)
+            if estado.eh_solucionavel():
+                return estado
 
     def __eq__(self, outro):
         if not isinstance(outro, Estado):

@@ -113,3 +113,36 @@ def test_sucessores_reversibilidade():
     for acao, filho in estado.sucessores():
         voltas = dict(filho.sucessores())
         assert voltas[oposta[acao]] == estado
+
+# Geração aleatória
+
+def test_objetivo_solucionavel():
+    """Testa se o estado objetivo é solucionável."""
+    assert Estado(Estado.OBJETIVO_JOGO).eh_solucionavel()
+
+def test_duas_pecas_trocadas_nao_solucionavel():
+    """Testa se um tabuleiro com duas peças trocadas é não solucionável."""
+    assert not Estado((1, 2, 3, 4, 5, 6, 8, 7, 0)).eh_solucionavel()
+
+def test_sucessores_preservam_solucionabilidade():
+    """Testa se os sucessores preservam a solucionabilidade do estado."""
+    for tabuleiro in [
+        (1, 2, 3, 4, 0, 5, 6, 7, 8),
+        (1, 2, 3, 4, 5, 6, 0, 7, 8),
+        (1, 2, 3, 4, 5, 6, 7, 0, 8),
+    ]:
+        estado = Estado(tabuleiro)
+        assert estado.eh_solucionavel()
+        for _, filho in estado.sucessores():
+            assert filho.eh_solucionavel()  == estado.eh_solucionavel()
+
+def test_aleatorio_sempre_valido_solucionavel():
+    """Testa se a função `gerar_estado_aleatorio` sempre retorna um estado válido e solucionável."""
+    for _ in range(150):
+        estado = Estado.gerar_estado_aleatorio()
+        assert isinstance(estado, Estado)
+        assert estado.eh_solucionavel()
+
+def test_aleatorio_mesma_semente_mesmo_estado():
+    """Testa se a função `gerar_estado_aleatorio` retorna o mesmo estado para a mesma semente."""
+    assert Estado.gerar_estado_aleatorio(semente=42) == Estado.gerar_estado_aleatorio(semente=42)
