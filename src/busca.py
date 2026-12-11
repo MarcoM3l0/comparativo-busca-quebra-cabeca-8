@@ -1,8 +1,16 @@
 """
 Interface dos algoritmos de busca.
 """
-
+import heapq
+import itertools
+import time
+from collections import deque
 from abc import ABC, abstractmethod
+
+from src.estado import Estado
+from src.heuristicas import Heuristica
+from src.no import No
+from src.resultado import Resultado
 
 class AlgoritmoBusca(ABC):
     """Classe abstrata para algoritmos de busca."""
@@ -10,11 +18,34 @@ class AlgoritmoBusca(ABC):
     def __init__(self):
         self._nos_expandidos = 0
         self._nos_gerados = 0
+        self._fronteira_maxima = 0
 
     def _reiniciar_contadores(self) -> None:
         """Reinicia os contadores de nós expandidos e gerados."""
         self._nos_expandidos = 0
         self._nos_gerados = 0
+        self._fronteira_maxima = 0
+
+    def resolver(self, inicial: Estado) -> Resultado:
+        """Retorna um Resultado com o caminho e as métricas da execução."""
+
+        if not inicial.eh_solucionavel():
+            return Resultado(self.nome())
+
+        self._reiniciar_contadores()
+        inicio = time.perf_counter()
+        no_objetivo = self._buscar(inicial)
+        tempo = time.perf_counter() - inicio
+
+        return Resultado(
+            algoritmo=self.nome(),
+            encontrou_solucao=no_objetivo is not None,
+            acoes=no_objetivo.caminho_acoes() if no_objetivo is not None else None,
+            nos_expandidos=self._nos_expandidos,
+            nos_gerados=self._nos_gerados,
+            tempo_execucao=tempo,
+            fronteira_maxima=self._fronteira_maxima,
+        )
 
     @abstractmethod
     def _buscar(self, inicial):
@@ -23,3 +54,87 @@ class AlgoritmoBusca(ABC):
     @abstractmethod
     def nome(self) -> str:
         """Nome do algoritmo de busca."""
+
+class BuscaLargura(AlgoritmoBusca):
+    """Busca em Largura (BFS): busca cega com fronteira FIFO, ótima para custo unitário."""
+
+    def _buscar(self, inicial: Estado):
+        raiz = No(inicial)
+        self._nos_gerados = 1
+        self._fronteira_maxima = 1
+
+        if inicial.eh_objetivo():
+            return raiz
+
+        fronteira = deque([raiz])
+        alcancados = {inicial}
+
+        while fronteira:
+            no = fronteira.popleft()
+            self._nos_expandidos += 1
+
+            for acao, filho_estado in no.estado.sucessores():
+
+                if filho_estado in alcancados:
+                    continue
+
+                filho = No(filho_estado, no, acao, no.custo_caminho + 1)
+                self._nos_gerados += 1
+
+                if filho_estado.eh_objetivo():
+                    return filho
+
+                alcancados.add(filho_estado)
+                fronteira.append(filho)
+                self._fronteira_maxima = max(self._fronteira_maxima, len(fronteira))
+
+        return None
+
+    def nome(self) -> str:
+        return "BFS"
+
+class AEstrela(AlgoritmoBusca):
+    """Busca A* (A-Star): busca informada que minimiza f(n) = g(n) + h(n)."""
+
+    def __init__(self, heuristica: Heuristica):
+        super().__init__()
+        self._heuristica = heuristica
+
+    def _buscar(self, inicial: Estado):
+        contador = itertools.count()
+        raiz = No(inicial)
+        h_raiz = self._heuristica.calcular(inicial)
+        fronteira = [(h_raiz, h_raiz, next(contador), raiz)]
+        melhor_g = {inicial: 0}
+
+        self._nos_gerados = 1
+        self._fronteira_maxima = 1
+
+        while fronteira:
+            no = heapq.heappop(fronteira)[3]
+
+            if no.custo_caminho > melhor_g[no.estado]:
+                continue
+            if no.estado.eh_objetivo():
+                return no
+
+            self._nos_expandidos +=1
+            g_filho = no.custo_caminho + 1
+
+            for acao, estado_filho in no.estado.sucessores():
+                if g_filho >= melhor_g.get(estado_filho, float("inf")):
+                    continue
+
+                melhor_g[estado_filho] = g_filho
+                filho = No(estado_filho, no, acao, g_filho)
+                h = self._heuristica.calcular(estado_filho)
+
+                heapq.heappush(fronteira, (g_filho + h, h, next(contador), filho))
+
+                self._nos_gerados += 1
+                self._fronteira_maxima = max(self._fronteira_maxima, len(fronteira))
+
+        return None
+
+    def nome(self) -> str:
+        return f"A* ({self._heuristica.nome()})"

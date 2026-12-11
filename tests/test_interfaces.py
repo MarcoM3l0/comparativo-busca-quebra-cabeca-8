@@ -66,6 +66,8 @@ def test_reiniciar_contadores():
     busca = BuscaFalsa()
     busca._nos_expandidos = 10
     busca._nos_gerados = 25
+    busca._fronteira_maxima = 7
     busca._reiniciar_contadores()
     assert busca._nos_expandidos == 0
     assert busca._nos_gerados == 0
+    assert busca._fronteira_maxima == 0
