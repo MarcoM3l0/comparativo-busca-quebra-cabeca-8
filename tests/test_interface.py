@@ -118,7 +118,7 @@ def test_exibir_comparativo():
 
 def test_executar_ponta_a_ponta_astar():
     """Fluxo completo com A* (Manhattan)."""
-    interface, saida = _interface("123456078", "3")
+    interface, saida = _interface("123456078", "3", "s")
     interface.executar()
     texto = "\n".join(saida)
     assert "Solução com 2 movimentos: direita, direita" in texto
@@ -127,7 +127,7 @@ def test_executar_ponta_a_ponta_astar():
 
 def test_executar_comparar_todos():
     """Fluxo completo com a opção 'comparar todos'."""
-    interface, saida = _interface("123456078", "4")
+    interface, saida = _interface("123456078", "4", "s")
     interface.executar()
     texto = "\n".join(saida)
     assert "BFS" in texto and "A* (PecasForaDoLugar)" in texto
@@ -136,7 +136,7 @@ def test_executar_comparar_todos():
 
 def test_main_com_argv_executa_interface(monkeypatch, capsys):
     """main([]) executa a interface de terminal."""
-    respostas = iter(["123456708", "1"])
+    respostas = iter(["123456708", "1", "s"])
     monkeypatch.setattr(builtins, "input", lambda _prompt="": next(respostas))
     main([])
     assert "Solução com 1 movimentos: direita" in capsys.readouterr().out
