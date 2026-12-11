@@ -1,13 +1,21 @@
-"""Testes das heurísticas PecasForaDoLugar e DistanciaManhattan."""
+"""
+Testes das heurísticas PecasForaDoLugar e DistanciaManhattan.
+"""
 
 import random
+from collections import deque
 
 import pytest
 
 from src.estado import Estado
 from src.heuristicas import DistanciaManhattan, PecasForaDoLugar
 
-OPOSTA = {"cima": "baixo", "baixo": "cima", "esquerda": "direita", "direita": "esquerda"}
+OPOSTA = {
+    "cima": "baixo",
+    "baixo": "cima",
+    "esquerda": "direita",
+    "direita": "esquerda",
+}
 
 
 @pytest.fixture(name="h1")
@@ -35,9 +43,9 @@ def _caminho_sem_retrocesso(passos, semente):
 
 # Valores calculados à mão: (tabuleiro, h1, h2)
 CASOS_CONHECIDOS = [
-    ((1, 2, 3, 4, 5, 6, 0, 7, 8), 2, 2),   # 7 e 8 deslocadas uma casa
+    ((1, 2, 3, 4, 5, 6, 0, 7, 8), 2, 2),  # 7 e 8 deslocadas uma casa
     ((7, 2, 4, 5, 0, 6, 8, 3, 1), 6, 14),  # exemplo clássico (Russell & Norvig)
-    ((1, 2, 3, 4, 5, 6, 8, 7, 0), 2, 2),   # 7 e 8 trocadas
+    ((1, 2, 3, 4, 5, 6, 8, 7, 0), 2, 2),  # 7 e 8 trocadas
     ((0, 8, 7, 6, 5, 4, 3, 2, 1), 7, 20),  # tabuleiro invertido
 ]
 
@@ -93,3 +101,30 @@ def test_nome_retorna_nome_da_classe(h1, h2):
     """nome() herdado retorna o nome da classe."""
     assert h1.nome() == "PecasForaDoLugar"
     assert h2.nome() == "DistanciaManhattan"
+
+
+@pytest.fixture(name="distancias_otimas", scope="module")
+def fixture_distancias_otimas():
+    """
+    Custo ótimo h*(n) de todos os estados alcançáveis: uma BFS a partir do
+    objetivo (os movimentos são reversíveis, então a distância é simétrica).
+    """
+    objetivo = Estado(Estado.OBJETIVO_JOGO)
+    distancias = {objetivo: 0}
+    fila = deque([objetivo])
+    while fila:
+        atual = fila.popleft()
+        for _, filho in atual.sucessores():
+            if filho not in distancias:
+                distancias[filho] = distancias[atual] + 1
+                fila.append(filho)
+    return distancias
+
+
+def test_admissibilidade_completa(h1, h2, distancias_otimas):
+    """h1 <= h2 <= h* em todos os 181.440 estados alcançáveis."""
+    assert len(distancias_otimas) == 181440
+    for estado, custo_real in distancias_otimas.items():
+        valor_h1 = h1.calcular(estado)
+        valor_h2 = h2.calcular(estado)
+        assert valor_h1 <= valor_h2 <= custo_real

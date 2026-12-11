@@ -41,7 +41,8 @@ def _aplicar(estado, acoes):
 def fixture_otimos():
     """Custo ótimo (via BFS) das instâncias reproduzíveis."""
     return {
-        semente: BuscaLargura().resolver(Estado.gerar_estado_aleatorio(semente=semente))
+        semente: BuscaLargura()
+        .resolver(Estado.gerar_estado_aleatorio(semente=semente))
         .tamanho_caminho()
         for semente in SEMENTES
     }
@@ -49,8 +50,12 @@ def fixture_otimos():
 
 @pytest.mark.parametrize(
     "fabrica, quantidade",
-    [(PecasForaDoLugar, 8), (DistanciaManhattan, 8), (HeuristicaInconsistente, 8),
-     (HeuristicaZero, 2)],
+    [
+        (PecasForaDoLugar, 8),
+        (DistanciaManhattan, 8),
+        (HeuristicaInconsistente, 8),
+        (HeuristicaZero, 2),
+    ],
 )
 def test_custo_igual_ao_da_bfs(fabrica, quantidade, otimos):
     """A* com heurística admissível encontra solução com o mesmo custo da BFS."""
@@ -87,14 +92,16 @@ def test_estado_inicial_igual_ao_objetivo():
     """Caminho vazio, sem expansões e com a raiz contada como gerada."""
     resultado = AEstrela(DistanciaManhattan()).resolver(Estado(Estado.OBJETIVO_JOGO))
     assert resultado.encontrou_solucao
-    assert not resultado.acoes
+    assert resultado.acoes == []
     assert resultado.nos_expandidos == 0
     assert resultado.nos_gerados == 1
 
 
 def test_rejeita_insoluvel():
     """Estado insolúvel retorna sem solução, sem executar a busca."""
-    resultado = AEstrela(DistanciaManhattan()).resolver(Estado((1, 2, 3, 4, 5, 6, 8, 7, 0)))
+    resultado = AEstrela(DistanciaManhattan()).resolver(
+        Estado((1, 2, 3, 4, 5, 6, 8, 7, 0))
+    )
     assert not resultado.encontrou_solucao
     assert resultado.nos_expandidos == 0
 
@@ -107,7 +114,9 @@ def test_nome_inclui_heuristica():
 
 def test_metricas_coerentes():
     """Métricas: gerados >= expandidos e fronteira máxima positiva."""
-    resultado = AEstrela(DistanciaManhattan()).resolver(Estado((1, 2, 3, 4, 5, 6, 0, 7, 8)))
+    resultado = AEstrela(DistanciaManhattan()).resolver(
+        Estado((1, 2, 3, 4, 5, 6, 0, 7, 8))
+    )
     assert resultado.nos_gerados >= resultado.nos_expandidos > 0
     assert resultado.fronteira_maxima > 0
 
@@ -121,3 +130,28 @@ def test_contadores_nao_acumulam_entre_execucoes():
     assert primeiro.nos_expandidos == segundo.nos_expandidos
     assert primeiro.nos_gerados == segundo.nos_gerados
     assert primeiro.fronteira_maxima == segundo.fronteira_maxima
+
+
+def test_reabre_no_quando_encontra_g_menor(monkeypatch):
+    """Com heurística inconsistente, um estado volta à fronteira com g menor."""
+    # pylint: disable=import-outside-toplevel
+    import heapq
+
+    original = heapq.heappush
+    reinseridos = []
+    vistos = set()
+
+    def heappush_espiao(fronteira, item):
+        no = item[3]
+        if no.estado in vistos:
+            reinseridos.append(no)
+        vistos.add(no.estado)
+        original(fronteira, item)
+
+    monkeypatch.setattr(heapq, "heappush", heappush_espiao)
+    estado = Estado.gerar_estado_aleatorio(semente=0)
+    resultado = AEstrela(HeuristicaInconsistente()).resolver(estado)
+    assert reinseridos
+    assert (
+        resultado.tamanho_caminho() == BuscaLargura().resolver(estado).tamanho_caminho()
+    )
