@@ -3,9 +3,11 @@ Interface dos algoritmos de busca.
 """
 
 import time
+from collections import deque
 from abc import ABC, abstractmethod
 
 from src.estado import Estado
+from src.no import No
 from src.resultado import Resultado
 
 class AlgoritmoBusca(ABC):
@@ -50,3 +52,41 @@ class AlgoritmoBusca(ABC):
     @abstractmethod
     def nome(self) -> str:
         """Nome do algoritmo de busca."""
+
+class BuscaLargura(AlgoritmoBusca):
+    """Busca em Largura (BFS): busca cega com fronteira FIFO, ótima para custo unitário."""
+
+    def _buscar(self, inicial: Estado):
+        raiz = No(inicial)
+        self._nos_gerados = 1
+        self._fronteira_maxima = 1
+
+        if inicial.eh_objetivo():
+            return raiz
+
+        fronteira = deque([raiz])
+        alcancados = {inicial}
+
+        while fronteira:
+            no = fronteira.popleft()
+            self._nos_expandidos += 1
+
+            for acao, filho_estado in no.estado.sucessores():
+
+                if filho_estado in alcancados:
+                    continue
+
+                filho = No(filho_estado, no, acao, no.custo_caminho + 1)
+                self._nos_gerados += 1
+
+                if filho_estado.eh_objetivo():
+                    return filho
+
+                alcancados.add(filho_estado)
+                fronteira.append(filho)
+                self._fronteira_maxima = max(self._fronteira_maxima, len(fronteira))
+
+        return None
+
+    def nome(self) -> str:
+        return "BFS"
