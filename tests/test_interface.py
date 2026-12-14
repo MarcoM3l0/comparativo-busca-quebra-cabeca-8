@@ -13,7 +13,7 @@ from src.estado import Estado
 from src.heuristicas import DistanciaManhattan
 from src.interface import InterfaceTerminal
 from src.main import main
-from src.resultado import Resultado
+from src.resultado import Resultado, StatusBusca
 
 OBJETIVO_TEXTO = "1 2 3\n4 5 6\n7 8 _"
 
@@ -154,3 +154,27 @@ def test_ler_estado_vazio_pede_novamente(entrada):
     interface, saida = _interface(entrada, "123456708")
     interface.ler_estado()
     assert any(linha.startswith("Erro") for linha in saida)
+
+
+def test_exibir_solucao_interrompida():
+    """Busca interrompida é informada como tal, e não como 'sem solução'."""
+    interface, saida = _interface()
+    resultado = Resultado(
+        "BFS", status=StatusBusca.INTERROMPIDA, motivo_interrupcao="nos"
+    )
+    interface.exibir_solucao(Estado(Estado.OBJETIVO_JOGO), resultado)
+    texto = "\n".join(saida)
+    assert "Busca interrompida: limite de execução atingido." in texto
+    assert "Sem solução encontrada." not in texto
+
+
+def test_comparativo_mostra_status():
+    """A tabela traz a coluna Status e diferencia concluída de interrompida."""
+    estado = Estado.de_string("867254301")
+    algoritmos = [BuscaLargura(limite_nos=10), AEstrela(DistanciaManhattan())]
+    interface, saida = _interface()
+    interface.exibir_comparativo([a.resolver(estado) for a in algoritmos])
+    texto = "\n".join(saida)
+    assert "Status" in texto
+    assert "interrompida" in texto
+    assert "concluida" in texto

@@ -6,7 +6,7 @@ from src.busca import AEstrela, AlgoritmoBusca, BuscaLargura
 from src.comparador import Comparador
 from src.estado import Estado
 from src.heuristicas import DistanciaManhattan, PecasForaDoLugar
-from src.resultado import Resultado
+from src.resultado import Resultado, StatusBusca
 
 
 class InterfaceTerminal:
@@ -70,7 +70,9 @@ class InterfaceTerminal:
 
     def exibir_solucao(self, inicial: Estado, resultado: Resultado) -> None:
         """Mostra o caminho encontrado, o tabuleiro passo a passo e as métricas."""
-        if not resultado.encontrou_solucao:
+        if resultado.status is StatusBusca.INTERROMPIDA:
+            self._saida("Busca interrompida: limite de execução atingido.")
+        elif not resultado.encontrou_solucao:
             self._saida("Sem solução encontrada.")
         elif not resultado.acoes:
             self._saida("O estado inicial já é o objetivo (0 movimentos).")
@@ -90,6 +92,7 @@ class InterfaceTerminal:
         """Mostra uma tabela comparando as métricas dos algoritmos."""
         cabecalho = [
             "Algoritmo",
+            "Status",
             "Movimentos",
             "Expandidos",
             "Gerados",
@@ -99,6 +102,7 @@ class InterfaceTerminal:
         linhas = [
             [
                 r.algoritmo,
+                r.status.value,
                 str(r.tamanho_caminho()) if r.encontrou_solucao else "-",
                 str(r.nos_expandidos),
                 str(r.nos_gerados),
@@ -108,7 +112,7 @@ class InterfaceTerminal:
             for r in resultados
         ]
         larguras = [
-            max(len(linha[i]) for linha in [cabecalho] + linhas) for i in range(6)
+            max(len(linha[i]) for linha in [cabecalho] + linhas) for i in range(7)
         ]
 
         def formatar(linha):
