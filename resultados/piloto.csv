@@ -1,0 +1,43 @@
+id_instancia,grupo,profundidade_otima,estado,algoritmo,status,motivo_interrupcao,custo,custo_igual_rotulo,nos_expandidos,nos_gerados,fronteira_maxima,tempo_1,tempo_2,tempo_3
+1,principal,5,203145786,BFS,concluida,,5,True,29,53,23,0.000338,0.000341,0.000241
+1,principal,5,203145786,A* (PecasForaDoLugar),concluida,,5,True,5,12,7,0.000190,0.000084,0.000081
+1,principal,5,203145786,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000185,0.000095,0.000090
+2,principal,5,123468705,BFS,concluida,,5,True,32,59,26,0.000286,0.000272,0.000329
+2,principal,5,123468705,A* (PecasForaDoLugar),concluida,,5,True,7,17,10,0.000154,0.000107,0.000184
+2,principal,5,123468705,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000092,0.000086,0.000146
+21,principal,10,152873046,BFS,concluida,,10,True,320,518,198,0.002885,0.001914,0.001717
+21,principal,10,152873046,A* (PecasForaDoLugar),concluida,,10,True,25,46,21,0.000294,0.000238,0.000332
+21,principal,10,152873046,A* (DistanciaManhattan),concluida,,10,True,14,27,13,0.000176,0.000151,0.000275
+22,principal,10,160438725,BFS,concluida,,10,True,355,584,228,0.001753,0.001896,0.001597
+22,principal,10,160438725,A* (PecasForaDoLugar),concluida,,10,True,36,65,29,0.000274,0.000290,0.000264
+22,principal,10,160438725,A* (DistanciaManhattan),concluida,,10,True,10,21,11,0.000096,0.000096,0.000089
+41,principal,15,436275108,BFS,concluida,,15,True,4107,6523,2415,0.036877,0.040057,0.026634
+41,principal,15,436275108,A* (PecasForaDoLugar),concluida,,15,True,266,432,166,0.003431,0.003594,0.001978
+41,principal,15,436275108,A* (DistanciaManhattan),concluida,,15,True,59,103,44,0.000789,0.000777,0.000471
+42,principal,15,142830675,BFS,concluida,,15,True,4721,7645,2923,0.028019,0.033937,0.028750
+42,principal,15,142830675,A* (PecasForaDoLugar),concluida,,15,True,265,440,174,0.002132,0.002314,0.002285
+42,principal,15,142830675,A* (DistanciaManhattan),concluida,,15,True,66,114,48,0.000718,0.000606,0.000616
+61,principal,20,140835762,BFS,concluida,,20,True,34686,50155,15469,0.380690,0.523606,0.351410
+61,principal,20,140835762,A* (PecasForaDoLugar),concluida,,20,True,2291,3737,1442,0.089639,0.042393,0.026629
+61,principal,20,140835762,A* (DistanciaManhattan),concluida,,20,True,667,1064,389,0.018334,0.009022,0.010343
+62,principal,20,035142867,BFS,concluida,,20,True,32052,46111,14059,0.407075,0.307098,0.231923
+62,principal,20,035142867,A* (PecasForaDoLugar),concluida,,20,True,2173,3521,1342,0.031378,0.019214,0.079456
+62,principal,20,035142867,A* (DistanciaManhattan),concluida,,20,True,280,459,175,0.002898,0.002519,0.002623
+81,principal,25,684527103,BFS,concluida,,25,True,141160,160225,25134,1.340827,1.243019,1.722214
+81,principal,25,684527103,A* (PecasForaDoLugar),concluida,,25,True,18884,28639,9733,0.210375,0.548525,0.501159
+81,principal,25,684527103,A* (DistanciaManhattan),concluida,,25,True,382,613,231,0.003211,0.006991,0.004518
+82,principal,25,615724308,BFS,concluida,,25,True,136457,155622,25134,1.684941,1.441096,1.402545
+82,principal,25,615724308,A* (PecasForaDoLugar),concluida,,25,True,19661,29414,9708,0.376009,0.351570,0.417545
+82,principal,25,615724308,A* (DistanciaManhattan),concluida,,25,True,1146,1841,680,0.012680,0.015488,0.025037
+101,extremo,31,647850321,BFS,concluida,,31,True,181410,181440,25136,2.153378,2.205679,2.006183
+101,extremo,31,647850321,A* (PecasForaDoLugar),concluida,,31,True,121527,146153,25973,2.178096,2.441342,2.214462
+101,extremo,31,647850321,A* (DistanciaManhattan),concluida,,31,True,6744,10398,3551,0.125015,0.178089,0.109888
+102,extremo,31,867254301,BFS,concluida,,31,True,181347,181439,25134,2.271130,2.500233,1.842760
+102,extremo,31,867254301,A* (PecasForaDoLugar),concluida,,31,True,121528,146155,25973,3.167569,2.170854,1.705899
+102,extremo,31,867254301,A* (DistanciaManhattan),concluida,,31,True,6744,10396,3549,0.199561,0.083755,0.085973
+103,extremo,30,640857321,BFS,concluida,,30,True,181191,181438,24049,1.886669,2.056426,2.041612
+103,extremo,30,640857321,A* (PecasForaDoLugar),concluida,,30,True,93293,119184,25361,2.059138,1.934802,1.819068
+103,extremo,30,640857321,A* (DistanciaManhattan),concluida,,30,True,2821,4362,1517,0.042444,0.040971,0.030324
+104,extremo,30,067824351,BFS,concluida,,30,True,180873,181370,24048,2.014083,1.974395,2.207984
+104,extremo,30,067824351,A* (PecasForaDoLugar),concluida,,30,True,102532,129304,26190,2.266910,2.742728,1.737044
+104,extremo,30,067824351,A* (DistanciaManhattan),concluida,,30,True,3021,4700,1656,0.070629,0.075362,0.062128

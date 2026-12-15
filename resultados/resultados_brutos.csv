@@ -1,0 +1,316 @@
+id_instancia,grupo,profundidade_otima,estado,algoritmo,status,motivo_interrupcao,custo,custo_igual_rotulo,nos_expandidos,nos_gerados,fronteira_maxima,tempo_1,tempo_2,tempo_3
+1,principal,5,203145786,BFS,concluida,,5,True,29,53,23,0.000435,0.000154,0.000139
+1,principal,5,203145786,A* (PecasForaDoLugar),concluida,,5,True,5,12,7,0.000119,0.000050,0.000047
+1,principal,5,203145786,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000060,0.000055,0.000052
+2,principal,5,123468705,BFS,concluida,,5,True,32,59,26,0.000248,0.000269,0.000156
+2,principal,5,123468705,A* (PecasForaDoLugar),concluida,,5,True,7,17,10,0.000150,0.000066,0.000065
+2,principal,5,123468705,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000146,0.000054,0.000051
+3,principal,5,412053786,BFS,concluida,,5,True,23,40,17,0.000126,0.000109,0.000108
+3,principal,5,412053786,A* (PecasForaDoLugar),concluida,,5,True,5,10,5,0.000044,0.000042,0.000041
+3,principal,5,412053786,A* (DistanciaManhattan),concluida,,5,True,5,10,5,0.000046,0.000046,0.000045
+4,principal,5,203146758,BFS,concluida,,5,True,28,51,22,0.000146,0.000137,0.000137
+4,principal,5,203146758,A* (PecasForaDoLugar),concluida,,5,True,5,12,7,0.000051,0.000049,0.000048
+4,principal,5,203146758,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000055,0.000054,0.000054
+5,principal,5,413026758,BFS,concluida,,5,True,20,35,14,0.000111,0.000104,0.000103
+5,principal,5,413026758,A* (PecasForaDoLugar),concluida,,5,True,5,12,7,0.000052,0.000051,0.000052
+5,principal,5,413026758,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000057,0.000057,0.000056
+6,principal,5,123576408,BFS,concluida,,5,True,23,41,17,0.000229,0.000119,0.000116
+6,principal,5,123576408,A* (PecasForaDoLugar),concluida,,5,True,6,13,7,0.000069,0.000058,0.000055
+6,principal,5,123576408,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000061,0.000056,0.000054
+7,principal,5,103526478,BFS,concluida,,5,True,23,41,17,0.000121,0.000121,0.000317
+7,principal,5,103526478,A* (PecasForaDoLugar),concluida,,5,True,5,12,7,0.000053,0.000092,0.000119
+7,principal,5,103526478,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000055,0.000149,0.000062
+8,principal,5,203156478,BFS,concluida,,5,True,26,47,20,0.000507,0.000229,0.000178
+8,principal,5,203156478,A* (PecasForaDoLugar),concluida,,5,True,5,10,5,0.000079,0.000076,0.000045
+8,principal,5,203156478,A* (DistanciaManhattan),concluida,,5,True,5,10,5,0.000086,0.000086,0.000049
+9,principal,5,123745806,BFS,concluida,,5,True,29,53,23,0.000233,0.000140,0.000163
+9,principal,5,123745806,A* (PecasForaDoLugar),concluida,,5,True,5,12,7,0.000057,0.000048,0.000050
+9,principal,5,123745806,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000054,0.000053,0.000052
+10,principal,5,152483706,BFS,concluida,,5,True,21,36,15,0.000175,0.000103,0.000100
+10,principal,5,152483706,A* (PecasForaDoLugar),concluida,,5,True,5,12,7,0.000052,0.000048,0.000047
+10,principal,5,152483706,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000054,0.000053,0.000053
+11,principal,5,123746508,BFS,concluida,,5,True,28,51,22,0.000152,0.000157,0.000162
+11,principal,5,123746508,A* (PecasForaDoLugar),concluida,,5,True,7,16,9,0.000077,0.000083,0.000084
+11,principal,5,123746508,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000063,0.000060,0.000058
+12,principal,5,152430786,BFS,concluida,,5,True,29,52,23,0.000219,0.000238,0.000147
+12,principal,5,152430786,A* (PecasForaDoLugar),concluida,,5,True,7,14,7,0.000066,0.000157,0.000059
+12,principal,5,152430786,A* (DistanciaManhattan),concluida,,5,True,6,13,7,0.000061,0.000067,0.000058
+13,principal,5,413025786,BFS,concluida,,5,True,22,39,16,0.000205,0.000109,0.000105
+13,principal,5,413025786,A* (PecasForaDoLugar),concluida,,5,True,5,12,7,0.000051,0.000049,0.000046
+13,principal,5,413025786,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000055,0.000054,0.000051
+14,principal,5,123560478,BFS,concluida,,5,True,33,61,27,0.000305,0.000191,0.000219
+14,principal,5,123560478,A* (PecasForaDoLugar),concluida,,5,True,5,12,7,0.000061,0.000051,0.000071
+14,principal,5,123560478,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000068,0.000063,0.000086
+15,principal,5,123085476,BFS,concluida,,5,True,26,47,20,0.000412,0.000327,0.000313
+15,principal,5,123085476,A* (PecasForaDoLugar),concluida,,5,True,5,12,7,0.000166,0.000150,0.000131
+15,principal,5,123085476,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000156,0.000146,0.000135
+16,principal,5,152043786,BFS,concluida,,5,True,29,52,23,0.000375,0.000386,0.000234
+16,principal,5,152043786,A* (PecasForaDoLugar),concluida,,5,True,5,12,7,0.000147,0.000187,0.000087
+16,principal,5,152043786,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000139,0.000069,0.000094
+17,principal,5,135420786,BFS,concluida,,5,True,22,39,16,0.000184,0.000107,0.000102
+17,principal,5,135420786,A* (PecasForaDoLugar),concluida,,5,True,6,13,7,0.000067,0.000052,0.000051
+17,principal,5,135420786,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000055,0.000053,0.000052
+18,principal,5,102463758,BFS,concluida,,5,True,32,59,26,0.000244,0.000188,0.000321
+18,principal,5,102463758,A* (PecasForaDoLugar),concluida,,5,True,5,12,7,0.000058,0.000082,0.000096
+18,principal,5,102463758,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000057,0.000090,0.000099
+19,principal,5,123480765,BFS,concluida,,5,True,26,47,20,0.000409,0.000212,0.000209
+19,principal,5,123480765,A* (PecasForaDoLugar),concluida,,5,True,6,15,9,0.000114,0.000095,0.000135
+19,principal,5,123480765,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000090,0.000086,0.000061
+20,principal,5,136420758,BFS,concluida,,5,True,20,35,14,0.000359,0.000366,0.000355
+20,principal,5,136420758,A* (PecasForaDoLugar),concluida,,5,True,5,12,7,0.000193,0.000206,0.000166
+20,principal,5,136420758,A* (DistanciaManhattan),concluida,,5,True,5,12,7,0.000133,0.000246,0.000105
+21,principal,10,152873046,BFS,concluida,,10,True,320,518,198,0.002621,0.001791,0.002104
+21,principal,10,152873046,A* (PecasForaDoLugar),concluida,,10,True,25,46,21,0.000395,0.000679,0.000227
+21,principal,10,152873046,A* (DistanciaManhattan),concluida,,10,True,14,27,13,0.000401,0.000809,0.000134
+22,principal,10,160438725,BFS,concluida,,10,True,355,584,228,0.002431,0.002795,0.001808
+22,principal,10,160438725,A* (PecasForaDoLugar),concluida,,10,True,36,65,29,0.000314,0.000477,0.000290
+22,principal,10,160438725,A* (DistanciaManhattan),concluida,,10,True,10,21,11,0.000103,0.000121,0.000099
+23,principal,10,423516780,BFS,concluida,,10,True,280,441,161,0.001502,0.001777,0.001347
+23,principal,10,423516780,A* (PecasForaDoLugar),concluida,,10,True,51,87,36,0.000441,0.001073,0.000474
+23,principal,10,423516780,A* (DistanciaManhattan),concluida,,10,True,24,43,19,0.000215,0.000342,0.000218
+24,principal,10,410283765,BFS,concluida,,10,True,279,439,159,0.001369,0.001286,0.001959
+24,principal,10,410283765,A* (PecasForaDoLugar),concluida,,10,True,25,51,26,0.000228,0.000213,0.000353
+24,principal,10,410283765,A* (DistanciaManhattan),concluida,,10,True,10,21,11,0.000110,0.000097,0.000201
+25,principal,10,283415076,BFS,concluida,,10,True,301,481,179,0.002401,0.001427,0.001607
+25,principal,10,283415076,A* (PecasForaDoLugar),concluida,,10,True,38,68,30,0.000317,0.000307,0.000460
+25,principal,10,283415076,A* (DistanciaManhattan),concluida,,10,True,17,33,16,0.000160,0.000158,0.000219
+26,principal,10,182435760,BFS,concluida,,10,True,309,497,187,0.002544,0.001476,0.001771
+26,principal,10,182435760,A* (PecasForaDoLugar),concluida,,10,True,30,57,27,0.000264,0.000243,0.000319
+26,principal,10,182435760,A* (DistanciaManhattan),concluida,,10,True,18,35,17,0.000172,0.000166,0.000201
+27,principal,10,135802476,BFS,concluida,,10,True,477,798,321,0.003074,0.002363,0.002555
+27,principal,10,135802476,A* (PecasForaDoLugar),concluida,,10,True,28,51,23,0.000241,0.000408,0.000263
+27,principal,10,135802476,A* (DistanciaManhattan),concluida,,10,True,10,23,13,0.000109,0.000213,0.000122
+28,principal,10,123608547,BFS,concluida,,10,True,491,825,333,0.002550,0.002521,0.002889
+28,principal,10,123608547,A* (PecasForaDoLugar),concluida,,10,True,44,77,33,0.000357,0.000360,0.000366
+28,principal,10,123608547,A* (DistanciaManhattan),concluida,,10,True,14,27,13,0.000133,0.000166,0.000138
+29,principal,10,410763528,BFS,concluida,,10,True,315,509,193,0.001561,0.001482,0.002622
+29,principal,10,410763528,A* (PecasForaDoLugar),concluida,,10,True,19,36,17,0.000170,0.000157,0.000285
+29,principal,10,410763528,A* (DistanciaManhattan),concluida,,10,True,10,21,11,0.000102,0.000098,0.000102
+30,principal,10,135702846,BFS,concluida,,10,True,411,677,266,0.003412,0.001997,0.002758
+30,principal,10,135702846,A* (PecasForaDoLugar),concluida,,10,True,31,56,25,0.000261,0.000369,0.000248
+30,principal,10,135702846,A* (DistanciaManhattan),concluida,,10,True,10,23,13,0.000108,0.000216,0.000104
+31,principal,10,520183476,BFS,concluida,,10,True,395,658,263,0.001971,0.002644,0.002095
+31,principal,10,520183476,A* (PecasForaDoLugar),concluida,,10,True,33,60,27,0.000276,0.000484,0.000415
+31,principal,10,520183476,A* (DistanciaManhattan),concluida,,10,True,15,30,15,0.000272,0.000368,0.000259
+32,principal,10,243506178,BFS,concluida,,10,True,469,785,315,0.002828,0.004701,0.002256
+32,principal,10,243506178,A* (PecasForaDoLugar),concluida,,10,True,35,64,29,0.000296,0.000300,0.000280
+32,principal,10,243506178,A* (DistanciaManhattan),concluida,,10,True,14,29,15,0.000146,0.000153,0.000135
+33,principal,10,513276048,BFS,concluida,,10,True,366,604,237,0.003052,0.001793,0.001987
+33,principal,10,513276048,A* (PecasForaDoLugar),concluida,,10,True,35,63,28,0.000311,0.000280,0.000281
+33,principal,10,513276048,A* (DistanciaManhattan),concluida,,10,True,10,21,11,0.000102,0.000097,0.000100
+34,principal,10,180432765,BFS,concluida,,10,True,309,497,187,0.003362,0.001493,0.001457
+34,principal,10,180432765,A* (PecasForaDoLugar),concluida,,10,True,29,54,25,0.000257,0.000237,0.000310
+34,principal,10,180432765,A* (DistanciaManhattan),concluida,,10,True,12,24,12,0.000121,0.000115,0.000165
+35,principal,10,123706854,BFS,concluida,,10,True,434,721,286,0.004484,0.002898,0.008185
+35,principal,10,123706854,A* (PecasForaDoLugar),concluida,,10,True,52,91,39,0.000500,0.000512,0.000635
+35,principal,10,123706854,A* (DistanciaManhattan),concluida,,10,True,25,48,23,0.000233,0.000418,0.000244
+36,principal,10,083215476,BFS,concluida,,10,True,301,481,179,0.001930,0.001965,0.004448
+36,principal,10,083215476,A* (PecasForaDoLugar),concluida,,10,True,28,53,25,0.000343,0.000317,0.000346
+36,principal,10,083215476,A* (DistanciaManhattan),concluida,,10,True,12,24,12,0.000161,0.000155,0.000155
+37,principal,10,136702548,BFS,concluida,,10,True,410,676,265,0.006897,0.004777,0.003691
+37,principal,10,136702548,A* (PecasForaDoLugar),concluida,,10,True,30,55,25,0.000809,0.001536,0.000273
+37,principal,10,136702548,A* (DistanciaManhattan),concluida,,10,True,12,26,14,0.000300,0.000244,0.000128
+38,principal,10,036152478,BFS,concluida,,10,True,282,445,163,0.003239,0.001549,0.001338
+38,principal,10,036152478,A* (PecasForaDoLugar),concluida,,10,True,21,42,21,0.000220,0.000185,0.000181
+38,principal,10,036152478,A* (DistanciaManhattan),concluida,,10,True,14,27,13,0.000153,0.000128,0.000127
+39,principal,10,162573048,BFS,concluida,,10,True,363,599,236,0.002349,0.002171,0.001822
+39,principal,10,162573048,A* (PecasForaDoLugar),concluida,,10,True,30,57,27,0.000261,0.000452,0.000256
+39,principal,10,162573048,A* (DistanciaManhattan),concluida,,10,True,10,21,11,0.000100,0.000132,0.000096
+40,principal,10,412763580,BFS,concluida,,10,True,402,672,269,0.002176,0.002249,0.001964
+40,principal,10,412763580,A* (PecasForaDoLugar),concluida,,10,True,25,46,21,0.000215,0.000253,0.000205
+40,principal,10,412763580,A* (DistanciaManhattan),concluida,,10,True,12,24,12,0.000116,0.000119,0.000127
+41,principal,15,436275108,BFS,concluida,,15,True,4107,6523,2415,0.028225,0.024321,0.025170
+41,principal,15,436275108,A* (PecasForaDoLugar),concluida,,15,True,266,432,166,0.002711,0.002083,0.003133
+41,principal,15,436275108,A* (DistanciaManhattan),concluida,,15,True,59,103,44,0.000550,0.000515,0.001096
+42,principal,15,142830675,BFS,concluida,,15,True,4721,7645,2923,0.032914,0.035287,0.026307
+42,principal,15,142830675,A* (PecasForaDoLugar),concluida,,15,True,265,440,174,0.003384,0.002606,0.002104
+42,principal,15,142830675,A* (DistanciaManhattan),concluida,,15,True,66,114,48,0.000583,0.000824,0.000574
+43,principal,15,851023476,BFS,concluida,,15,True,4609,7444,2834,0.032346,0.035417,0.029606
+43,principal,15,851023476,A* (PecasForaDoLugar),concluida,,15,True,271,458,187,0.002189,0.003331,0.003087
+43,principal,15,851023476,A* (DistanciaManhattan),concluida,,15,True,75,131,56,0.000667,0.000698,0.000692
+44,principal,15,243587106,BFS,concluida,,15,True,4211,6717,2505,0.027711,0.022368,0.037107
+44,principal,15,243587106,A* (PecasForaDoLugar),concluida,,15,True,244,401,157,0.001787,0.002080,0.003204
+44,principal,15,243587106,A* (DistanciaManhattan),concluida,,15,True,36,65,29,0.000295,0.000331,0.000529
+45,principal,15,273064185,BFS,concluida,,15,True,3920,6194,2273,0.023252,0.024096,0.021411
+45,principal,15,273064185,A* (PecasForaDoLugar),concluida,,15,True,243,406,163,0.001952,0.002019,0.001919
+45,principal,15,273064185,A* (DistanciaManhattan),concluida,,15,True,46,83,37,0.000422,0.000418,0.000412
+46,principal,15,502186437,BFS,concluida,,15,True,3608,5607,1999,0.022247,0.019954,0.019169
+46,principal,15,502186437,A* (PecasForaDoLugar),concluida,,15,True,287,485,198,0.002321,0.002292,0.002343
+46,principal,15,502186437,A* (DistanciaManhattan),concluida,,15,True,39,71,32,0.000358,0.000354,0.000370
+47,principal,15,253068714,BFS,concluida,,15,True,4318,6926,2607,0.027111,0.024103,0.022616
+47,principal,15,253068714,A* (PecasForaDoLugar),concluida,,15,True,295,476,181,0.002469,0.002307,0.003074
+47,principal,15,253068714,A* (DistanciaManhattan),concluida,,15,True,41,71,30,0.000364,0.000360,0.000363
+48,principal,15,135064782,BFS,concluida,,15,True,4175,6667,2492,0.023149,0.021314,0.020456
+48,principal,15,135064782,A* (PecasForaDoLugar),concluida,,15,True,269,443,174,0.002166,0.001971,0.001940
+48,principal,15,135064782,A* (DistanciaManhattan),concluida,,15,True,93,165,72,0.000754,0.000757,0.000755
+49,principal,15,102483657,BFS,concluida,,15,True,5022,8184,3161,0.029974,0.029285,0.028553
+49,principal,15,102483657,A* (PecasForaDoLugar),concluida,,15,True,260,435,175,0.001891,0.002748,0.002085
+49,principal,15,102483657,A* (DistanciaManhattan),concluida,,15,True,49,85,36,0.000446,0.000546,0.000455
+50,principal,15,508213476,BFS,concluida,,15,True,4530,7293,2762,0.031060,0.035986,0.024696
+50,principal,15,508213476,A* (PecasForaDoLugar),concluida,,15,True,370,635,264,0.003466,0.003026,0.002708
+50,principal,15,508213476,A* (DistanciaManhattan),concluida,,15,True,44,80,35,0.000824,0.000398,0.000371
+51,principal,15,235017468,BFS,concluida,,15,True,5104,8335,3230,0.030964,0.028154,0.026961
+51,principal,15,235017468,A* (PecasForaDoLugar),concluida,,15,True,383,627,244,0.002970,0.002810,0.002809
+51,principal,15,235017468,A* (DistanciaManhattan),concluida,,15,True,66,118,52,0.000661,0.000539,0.000534
+52,principal,15,301462758,BFS,concluida,,15,True,4554,7337,2782,0.026875,0.032644,0.032867
+52,principal,15,301462758,A* (PecasForaDoLugar),concluida,,15,True,361,599,238,0.003025,0.003844,0.003926
+52,principal,15,301462758,A* (DistanciaManhattan),concluida,,15,True,114,191,76,0.001282,0.001400,0.001616
+53,principal,15,712043658,BFS,concluida,,15,True,3756,5891,2134,0.033717,0.030499,0.033849
+53,principal,15,712043658,A* (PecasForaDoLugar),concluida,,15,True,245,408,163,0.002145,0.003077,0.002117
+53,principal,15,712043658,A* (DistanciaManhattan),concluida,,15,True,65,115,50,0.000596,0.000617,0.000831
+54,principal,15,283014756,BFS,concluida,,15,True,4382,7040,2657,0.035401,0.027221,0.023239
+54,principal,15,283014756,A* (PecasForaDoLugar),concluida,,15,True,295,487,192,0.003878,0.002449,0.002364
+54,principal,15,283014756,A* (DistanciaManhattan),concluida,,15,True,57,100,43,0.000801,0.000559,0.000504
+55,principal,15,406235178,BFS,concluida,,15,True,4107,6523,2415,0.023052,0.026957,0.023394
+55,principal,15,406235178,A* (PecasForaDoLugar),concluida,,15,True,279,466,187,0.002286,0.002387,0.002124
+55,principal,15,406235178,A* (DistanciaManhattan),concluida,,15,True,61,105,44,0.000536,0.000540,0.000532
+56,principal,15,835410726,BFS,concluida,,15,True,3381,5195,1813,0.021973,0.018954,0.018295
+56,principal,15,835410726,A* (PecasForaDoLugar),concluida,,15,True,271,450,179,0.002311,0.002276,0.002348
+56,principal,15,835410726,A* (DistanciaManhattan),concluida,,15,True,48,84,36,0.000422,0.000423,0.000422
+57,principal,15,173546208,BFS,concluida,,15,True,3389,5209,1820,0.025729,0.017770,0.016595
+57,principal,15,173546208,A* (PecasForaDoLugar),concluida,,15,True,356,580,224,0.003333,0.002802,0.003089
+57,principal,15,173546208,A* (DistanciaManhattan),concluida,,15,True,66,116,50,0.000587,0.000584,0.001672
+58,principal,15,512470863,BFS,concluida,,15,True,4227,6759,2531,0.028980,0.025125,0.042592
+58,principal,15,512470863,A* (PecasForaDoLugar),concluida,,15,True,231,388,157,0.001823,0.002973,0.003463
+58,principal,15,512470863,A* (DistanciaManhattan),concluida,,15,True,36,62,26,0.000300,0.000588,0.001356
+59,principal,15,412750638,BFS,concluida,,15,True,4216,6739,2523,0.043671,0.023555,0.024419
+59,principal,15,412750638,A* (PecasForaDoLugar),concluida,,15,True,262,444,182,0.002526,0.002114,0.001930
+59,principal,15,412750638,A* (DistanciaManhattan),concluida,,15,True,45,81,36,0.000402,0.000403,0.000367
+60,principal,15,752183406,BFS,concluida,,15,True,3447,5316,1868,0.016792,0.017882,0.017538
+60,principal,15,752183406,A* (PecasForaDoLugar),concluida,,15,True,257,429,172,0.002103,0.002035,0.001888
+60,principal,15,752183406,A* (DistanciaManhattan),concluida,,15,True,47,83,36,0.001036,0.000420,0.000381
+61,principal,20,140835762,BFS,concluida,,20,True,34686,50155,15469,0.256196,0.334299,0.394533
+61,principal,20,140835762,A* (PecasForaDoLugar),concluida,,20,True,2291,3737,1442,0.020076,0.034306,0.042292
+61,principal,20,140835762,A* (DistanciaManhattan),concluida,,20,True,667,1064,389,0.005873,0.007269,0.010628
+62,principal,20,035142867,BFS,concluida,,20,True,32052,46111,14059,0.270307,0.381811,0.394110
+62,principal,20,035142867,A* (PecasForaDoLugar),concluida,,20,True,2173,3521,1342,0.045600,0.061179,0.040328
+62,principal,20,035142867,A* (DistanciaManhattan),concluida,,20,True,280,459,175,0.006660,0.008718,0.004385
+63,principal,20,471602853,BFS,concluida,,20,True,34837,48489,13652,0.469403,0.299151,0.263407
+63,principal,20,471602853,A* (PecasForaDoLugar),concluida,,20,True,2467,3961,1492,0.045889,0.039724,0.030416
+63,principal,20,471602853,A* (DistanciaManhattan),concluida,,20,True,321,537,215,0.004773,0.002891,0.004903
+64,principal,20,162487035,BFS,concluida,,20,True,31524,45269,13744,0.231696,0.276701,0.431122
+64,principal,20,162487035,A* (PecasForaDoLugar),concluida,,20,True,2138,3436,1290,0.019220,0.048290,0.026981
+64,principal,20,162487035,A* (DistanciaManhattan),concluida,,20,True,203,334,127,0.001982,0.003502,0.004152
+65,principal,20,027168534,BFS,concluida,,20,True,33782,48796,15014,0.218234,0.321630,0.457033
+65,principal,20,027168534,A* (PecasForaDoLugar),concluida,,20,True,1843,2985,1140,0.014690,0.034743,0.041260
+65,principal,20,027168534,A* (DistanciaManhattan),concluida,,20,True,155,260,104,0.001339,0.002804,0.003582
+66,principal,20,213806754,BFS,concluida,,20,True,40958,57901,16942,0.568011,0.602999,0.328689
+66,principal,20,213806754,A* (PecasForaDoLugar),concluida,,20,True,3108,4929,1818,0.096075,0.037030,0.051019
+66,principal,20,213806754,A* (DistanciaManhattan),concluida,,20,True,865,1389,517,0.019700,0.010288,0.019099
+67,principal,20,032485761,BFS,concluida,,20,True,36301,52522,16220,0.329329,0.500362,0.313064
+67,principal,20,032485761,A* (PecasForaDoLugar),concluida,,20,True,2170,3478,1306,0.039339,0.026134,0.020080
+67,principal,20,032485761,A* (DistanciaManhattan),concluida,,20,True,309,504,189,0.006201,0.002649,0.002920
+68,principal,20,120586347,BFS,concluida,,20,True,32470,46767,14297,0.292752,0.358206,0.243810
+68,principal,20,120586347,A* (PecasForaDoLugar),concluida,,20,True,2037,3285,1246,0.044170,0.020271,0.016684
+68,principal,20,120586347,A* (DistanciaManhattan),concluida,,20,True,235,390,151,0.003093,0.002262,0.001892
+69,principal,20,360157248,BFS,concluida,,20,True,35508,51376,15868,0.330389,0.272566,0.390268
+69,principal,20,360157248,A* (PecasForaDoLugar),concluida,,20,True,1989,3197,1205,0.018597,0.037932,0.046327
+69,principal,20,360157248,A* (DistanciaManhattan),concluida,,20,True,168,282,114,0.001457,0.003046,0.004053
+70,principal,20,245108736,BFS,concluida,,20,True,33688,46621,12932,0.479858,0.259659,0.315922
+70,principal,20,245108736,A* (PecasForaDoLugar),concluida,,20,True,2937,4715,1773,0.035823,0.102570,0.090581
+70,principal,20,245108736,A* (DistanciaManhattan),concluida,,20,True,509,831,310,0.004371,0.016126,0.016460
+71,principal,20,051487263,BFS,concluida,,20,True,32450,46733,14282,0.425217,0.368240,0.270667
+71,principal,20,051487263,A* (PecasForaDoLugar),concluida,,20,True,1788,2898,1108,0.024856,0.045888,0.017236
+71,principal,20,051487263,A* (DistanciaManhattan),concluida,,20,True,74,127,53,0.001788,0.001622,0.000640
+72,principal,20,250716348,BFS,concluida,,20,True,34994,50608,15613,0.377102,0.557835,0.433540
+72,principal,20,250716348,A* (PecasForaDoLugar),concluida,,20,True,2107,3379,1271,0.055979,0.037017,0.029494
+72,principal,20,250716348,A* (DistanciaManhattan),concluida,,20,True,194,319,123,0.005248,0.002504,0.004659
+73,principal,20,270513648,BFS,concluida,,20,True,28871,41032,12161,0.291438,0.255231,0.226327
+73,principal,20,270513648,A* (PecasForaDoLugar),concluida,,20,True,2057,3310,1251,0.022770,0.029851,0.028947
+73,principal,20,270513648,A* (DistanciaManhattan),concluida,,20,True,259,425,163,0.003230,0.004220,0.004924
+74,principal,20,610438752,BFS,concluida,,20,True,28657,40696,12038,0.240402,0.236865,0.605783
+74,principal,20,610438752,A* (PecasForaDoLugar),concluida,,20,True,2033,3303,1269,0.026220,0.078614,0.064792
+74,principal,20,610438752,A* (DistanciaManhattan),concluida,,20,True,360,584,222,0.003232,0.013765,0.012865
+75,principal,20,716504328,BFS,concluida,,20,True,36325,50903,14577,0.603797,0.519067,0.776484
+75,principal,20,716504328,A* (PecasForaDoLugar),concluida,,20,True,3055,4868,1813,0.042835,0.072732,0.128256
+75,principal,20,716504328,A* (DistanciaManhattan),concluida,,20,True,155,257,102,0.001774,0.005025,0.005426
+76,principal,20,512604873,BFS,concluida,,20,True,39706,56073,16367,0.543167,0.613151,0.435849
+76,principal,20,512604873,A* (PecasForaDoLugar),concluida,,20,True,2845,4597,1749,0.051698,0.034302,0.091208
+76,principal,20,512604873,A* (DistanciaManhattan),concluida,,20,True,360,588,225,0.003917,0.004616,0.011724
+77,principal,20,456701823,BFS,concluida,,20,True,37286,52342,15056,0.692319,0.647887,0.866645
+77,principal,20,456701823,A* (PecasForaDoLugar),concluida,,20,True,2689,4298,1604,0.110642,0.048887,0.097815
+77,principal,20,456701823,A* (DistanciaManhattan),concluida,,20,True,446,731,278,0.018681,0.008334,0.020868
+78,principal,20,124735068,BFS,concluida,,20,True,35449,51282,15833,0.267851,0.446934,0.545629
+78,principal,20,124735068,A* (PecasForaDoLugar),concluida,,20,True,2355,3796,1434,0.072597,0.037180,0.058875
+78,principal,20,124735068,A* (DistanciaManhattan),concluida,,20,True,503,822,312,0.022400,0.005791,0.020771
+79,principal,20,136857024,BFS,concluida,,20,True,31259,44855,13595,0.652185,0.530382,0.556089
+79,principal,20,136857024,A* (PecasForaDoLugar),concluida,,20,True,2215,3588,1365,0.084235,0.066302,0.073821
+79,principal,20,136857024,A* (DistanciaManhattan),concluida,,20,True,267,435,161,0.009554,0.006940,0.010712
+80,principal,20,813567024,BFS,concluida,,20,True,37796,54782,16985,0.757175,0.370620,0.704808
+80,principal,20,813567024,A* (PecasForaDoLugar),concluida,,20,True,2048,3399,1344,0.068205,0.019039,0.059321
+80,principal,20,813567024,A* (DistanciaManhattan),concluida,,20,True,123,207,82,0.006873,0.001022,0.002307
+81,principal,25,684527103,BFS,concluida,,25,True,141160,160225,25134,1.337647,1.433136,1.161770
+81,principal,25,684527103,A* (PecasForaDoLugar),concluida,,25,True,18884,28639,9733,0.305155,0.174389,0.488522
+81,principal,25,684527103,A* (DistanciaManhattan),concluida,,25,True,382,613,231,0.003217,0.003375,0.012534
+82,principal,25,615724308,BFS,concluida,,25,True,136457,155622,25134,2.047700,1.622437,2.173941
+82,principal,25,615724308,A* (PecasForaDoLugar),concluida,,25,True,19661,29414,9708,0.343691,0.308014,0.660094
+82,principal,25,615724308,A* (DistanciaManhattan),concluida,,25,True,1146,1841,680,0.017226,0.022230,0.037565
+83,principal,25,604578213,BFS,concluida,,25,True,135861,154985,25133,2.393490,2.117759,2.624426
+83,principal,25,604578213,A* (PecasForaDoLugar),concluida,,25,True,19092,28981,9840,0.545230,0.673331,0.268154
+83,principal,25,604578213,A* (DistanciaManhattan),concluida,,25,True,485,780,293,0.012543,0.021455,0.013104
+84,principal,25,541027638,BFS,concluida,,25,True,129384,148201,25133,1.044387,1.751499,2.407039
+84,principal,25,541027638,A* (PecasForaDoLugar),concluida,,25,True,20650,31084,10363,0.368478,0.466244,0.634732
+84,principal,25,541027638,A* (DistanciaManhattan),concluida,,25,True,896,1418,510,0.011968,0.033826,0.028973
+85,principal,25,357064281,BFS,concluida,,25,True,135156,154405,25133,1.830576,2.569205,2.481857
+85,principal,25,357064281,A* (PecasForaDoLugar),concluida,,25,True,18115,27313,9165,0.417088,0.515407,0.358450
+85,principal,25,357064281,A* (DistanciaManhattan),concluida,,25,True,472,765,291,0.014685,0.030100,0.007631
+86,principal,25,704281635,BFS,concluida,,25,True,131064,150081,25133,2.619522,3.192254,2.955996
+86,principal,25,704281635,A* (PecasForaDoLugar),concluida,,25,True,19000,28801,9752,0.485964,0.635766,0.520579
+86,principal,25,704281635,A* (DistanciaManhattan),concluida,,25,True,591,945,347,0.013746,0.012630,0.023995
+87,principal,25,786024513,BFS,concluida,,25,True,125069,143433,25133,2.431701,2.131007,2.831771
+87,principal,25,786024513,A* (PecasForaDoLugar),concluida,,25,True,19390,29185,9760,0.590460,0.701014,0.762683
+87,principal,25,786024513,A* (DistanciaManhattan),concluida,,25,True,974,1566,584,0.042830,0.046631,0.019917
+88,principal,25,802675314,BFS,concluida,,25,True,124280,142552,25133,2.096505,1.635757,1.471953
+88,principal,25,802675314,A* (PecasForaDoLugar),concluida,,25,True,18267,27581,9299,0.533553,0.337179,0.335386
+88,principal,25,802675314,A* (DistanciaManhattan),concluida,,25,True,486,785,297,0.020790,0.007958,0.007842
+89,principal,25,385074621,BFS,concluida,,25,True,139523,158688,25133,3.044596,2.167557,2.395418
+89,principal,25,385074621,A* (PecasForaDoLugar),concluida,,25,True,18098,27523,9409,0.563847,0.739196,0.466261
+89,principal,25,385074621,A* (DistanciaManhattan),concluida,,25,True,483,789,302,0.019921,0.021752,0.017190
+90,principal,25,856730142,BFS,concluida,,25,True,124617,142955,25136,2.281520,2.159026,2.218008
+90,principal,25,856730142,A* (PecasForaDoLugar),concluida,,25,True,20847,31257,10348,0.446228,0.470133,0.458183
+90,principal,25,856730142,A* (DistanciaManhattan),concluida,,25,True,1301,2105,792,0.029518,0.043339,0.024698
+91,principal,25,874016253,BFS,concluida,,25,True,128704,147462,25133,2.314458,2.231860,2.414803
+91,principal,25,874016253,A* (PecasForaDoLugar),concluida,,25,True,19979,30111,10072,0.550426,0.555458,0.758097
+91,principal,25,874016253,A* (DistanciaManhattan),concluida,,25,True,1775,2840,1046,0.030764,0.028391,0.073825
+92,principal,25,367058412,BFS,concluida,,25,True,139596,158761,25133,2.258537,2.207067,2.006842
+92,principal,25,367058412,A* (PecasForaDoLugar),concluida,,25,True,21957,32616,10596,0.507241,0.384919,0.420516
+92,principal,25,367058412,A* (DistanciaManhattan),concluida,,25,True,992,1600,597,0.041437,0.010515,0.019636
+93,principal,25,651078324,BFS,concluida,,25,True,135789,155033,25133,1.715504,1.033120,2.561084
+93,principal,25,651078324,A* (PecasForaDoLugar),concluida,,25,True,27752,40608,12787,0.351201,0.352434,1.057571
+93,principal,25,651078324,A* (DistanciaManhattan),concluida,,25,True,782,1260,469,0.007765,0.011256,0.035636
+94,principal,25,627031854,BFS,concluida,,25,True,131263,150246,25133,2.837576,1.877087,2.378624
+94,principal,25,627031854,A* (PecasForaDoLugar),concluida,,25,True,19047,28700,9584,0.506632,0.352014,0.700252
+94,principal,25,627031854,A* (DistanciaManhattan),concluida,,25,True,581,927,342,0.014406,0.008304,0.014764
+95,principal,25,857120346,BFS,concluida,,25,True,128412,147202,25136,6.483313,23.274076,5.995652
+95,principal,25,857120346,A* (PecasForaDoLugar),concluida,,25,True,18945,28427,9450,2.399258,2.823016,1.167185
+95,principal,25,857120346,A* (DistanciaManhattan),concluida,,25,True,587,927,339,0.186902,0.040554,0.039001
+96,principal,25,782450316,BFS,concluida,,25,True,139145,158349,25136,6.898401,9.812836,15.492370
+96,principal,25,782450316,A* (PecasForaDoLugar),concluida,,25,True,19063,28474,9371,1.533516,2.307767,0.523944
+96,principal,25,782450316,A* (DistanciaManhattan),concluida,,25,True,1215,1936,702,0.115760,0.125620,0.034887
+97,principal,25,658142307,BFS,concluida,,25,True,124621,142928,25134,2.397759,6.284696,4.667876
+97,principal,25,658142307,A* (PecasForaDoLugar),concluida,,25,True,19136,28877,9687,5.484863,1.493094,1.014431
+97,principal,25,658142307,A* (DistanciaManhattan),concluida,,25,True,620,991,364,0.103911,0.045947,0.038130
+98,principal,25,872341506,BFS,concluida,,25,True,133561,152671,25134,4.109226,3.095395,2.261372
+98,principal,25,872341506,A* (PecasForaDoLugar),concluida,,25,True,19561,29418,9794,0.915552,0.798244,1.225371
+98,principal,25,872341506,A* (DistanciaManhattan),concluida,,25,True,1180,1896,699,0.057494,0.041774,0.081297
+99,principal,25,678310425,BFS,concluida,,25,True,126674,145292,25136,4.252192,4.744747,3.072362
+99,principal,25,678310425,A* (PecasForaDoLugar),concluida,,25,True,18902,28611,9671,2.918608,1.114771,0.626033
+99,principal,25,678310425,A* (DistanciaManhattan),concluida,,25,True,662,1060,392,0.080212,0.023976,0.023141
+100,principal,25,604517832,BFS,concluida,,25,True,135601,154724,25133,3.213811,2.692760,3.974134
+100,principal,25,604517832,A* (PecasForaDoLugar),concluida,,25,True,19844,29959,10049,1.003977,0.690894,1.770887
+100,principal,25,604517832,A* (DistanciaManhattan),concluida,,25,True,1454,2360,885,0.069664,0.057977,0.071129
+101,extremo,31,647850321,BFS,concluida,,31,True,181410,181440,25136,3.943796,3.517579,5.716030
+101,extremo,31,647850321,A* (PecasForaDoLugar),concluida,,31,True,121527,146153,25973,5.020999,6.700626,4.396844
+101,extremo,31,647850321,A* (DistanciaManhattan),concluida,,31,True,6744,10398,3551,0.263870,0.440867,0.191952
+102,extremo,31,867254301,BFS,concluida,,31,True,181347,181439,25134,2.659220,5.440080,2.832602
+102,extremo,31,867254301,A* (PecasForaDoLugar),concluida,,31,True,121528,146155,25973,8.666562,4.434905,3.647069
+102,extremo,31,867254301,A* (DistanciaManhattan),concluida,,31,True,6744,10396,3549,0.317550,0.149377,0.145622
+103,extremo,30,640857321,BFS,concluida,,30,True,181191,181438,24049,2.491785,3.250989,2.802919
+103,extremo,30,640857321,A* (PecasForaDoLugar),concluida,,30,True,93293,119184,25361,2.947674,2.988007,1.693303
+103,extremo,30,640857321,A* (DistanciaManhattan),concluida,,30,True,2821,4362,1517,0.110521,0.094584,0.059859
+104,extremo,30,067824351,BFS,concluida,,30,True,180873,181370,24048,2.389511,4.061852,2.422247
+104,extremo,30,067824351,A* (PecasForaDoLugar),concluida,,30,True,102532,129304,26190,3.355114,2.927818,3.018009
+104,extremo,30,067824351,A* (DistanciaManhattan),concluida,,30,True,3021,4700,1656,0.139148,0.066278,0.052050
+105,extremo,30,078254361,BFS,concluida,,30,True,180701,181315,24048,2.624253,2.130687,3.158466
+105,extremo,30,078254361,A* (PecasForaDoLugar),concluida,,30,True,92584,117853,24890,1.949859,2.645705,2.539525
+105,extremo,30,078254361,A* (DistanciaManhattan),concluida,,30,True,3995,6206,2175,0.098851,0.086166,0.139480
