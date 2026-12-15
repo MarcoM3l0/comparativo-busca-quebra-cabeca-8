@@ -12,7 +12,7 @@ def mensagem_hello_world() -> str:
     return "Hello, world! Vamos lá!!!"
 
 
-def main(argv=None) -> None:
+def main(argv: list[str] | None = None) -> None:
     """
     Funcao principal do programa.
     Sem argumentos, exibe apenas a mensagem de ambiente (Hello World).

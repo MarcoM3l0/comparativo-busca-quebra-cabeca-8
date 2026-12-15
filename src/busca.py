@@ -1,5 +1,5 @@
 """
-Interface dos algoritmos de busca.
+Algoritmos de busca (BFS e A*) e sua classe base abstrata.
 """
 
 import heapq
@@ -21,15 +21,13 @@ class AlgoritmoBusca(ABC):
         self, limite_nos: int | None = None, limite_tempo: float | None = None
     ):
         """
-        - limite_nos: máximo de expansões permitidas
-        - limite_tempo: segundos.
-        - None = sem limite.
+        `limite_nos`: máximo de expansões permitidas (a busca é interrompida ao
+        precisar da expansão seguinte). `limite_tempo`: segundos. `None` = sem limite.
         """
         if limite_nos is not None and limite_nos <= 0:
             raise ValueError("limite_nos deve ser positivo.")
         if limite_tempo is not None and limite_tempo <= 0:
             raise ValueError("limite_tempo deve ser positivo.")
-
         self._limite_nos = limite_nos
         self._limite_tempo = limite_tempo
         self._inicio_busca = 0.0
@@ -61,11 +59,10 @@ class AlgoritmoBusca(ABC):
     def resolver(self, inicial: Estado) -> Resultado:
         """Retorna um Resultado com o caminho e as métricas da execução."""
 
-        self._reiniciar_contadores()
-
         if not inicial.eh_solucionavel():
             return Resultado(self.nome())
 
+        self._reiniciar_contadores()
         inicio = time.perf_counter()
         self._inicio_busca = inicio
         no_objetivo = self._buscar(inicial)
@@ -91,8 +88,8 @@ class AlgoritmoBusca(ABC):
         )
 
     @abstractmethod
-    def _buscar(self, inicial):
-        """Executa a busca e retorna o nó objetivo encontrado ou None se não houver solução."""
+    def _buscar(self, inicial: Estado) -> No | None:
+        """Executa a busca; retorna o nó objetivo ou None (sem solução ou interrompida)."""
 
     @abstractmethod
     def nome(self) -> str:
@@ -102,7 +99,7 @@ class AlgoritmoBusca(ABC):
 class BuscaLargura(AlgoritmoBusca):
     """Busca em Largura (BFS): busca cega com fronteira FIFO, ótima para custo unitário."""
 
-    def _buscar(self, inicial: Estado):
+    def _buscar(self, inicial: Estado) -> No | None:
         raiz = No(inicial)
         self._nos_gerados = 1
         self._fronteira_maxima = 1
@@ -114,10 +111,8 @@ class BuscaLargura(AlgoritmoBusca):
         alcancados = {inicial}
 
         while fronteira:
-
             if self._limite_atingido():
                 return None
-
             no = fronteira.popleft()
             self._nos_expandidos += 1
 
@@ -145,12 +140,16 @@ class BuscaLargura(AlgoritmoBusca):
 class AEstrela(AlgoritmoBusca):
     """Busca A* (A-Star): busca informada que minimiza f(n) = g(n) + h(n)."""
 
-    def __init__(self, heuristica: Heuristica, limite_nos: int | None = None,
-                 limite_tempo: float | None = None):
+    def __init__(
+        self,
+        heuristica: Heuristica,
+        limite_nos: int | None = None,
+        limite_tempo: float | None = None,
+    ):
         super().__init__(limite_nos, limite_tempo)
         self._heuristica = heuristica
 
-    def _buscar(self, inicial: Estado):
+    def _buscar(self, inicial: Estado) -> No | None:
         contador = itertools.count()
         raiz = No(inicial)
         h_raiz = self._heuristica.calcular(inicial)

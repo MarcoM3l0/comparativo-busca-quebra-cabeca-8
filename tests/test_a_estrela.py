@@ -7,15 +7,9 @@ import pytest
 from src.busca import AEstrela, BuscaLargura
 from src.estado import Estado
 from src.heuristicas import DistanciaManhattan, Heuristica, PecasForaDoLugar
+from tests.auxiliares import HeuristicaZero, aplicar
 
 SEMENTES = range(8)
-
-
-class HeuristicaZero(Heuristica):
-    """Heurística nula (A* se comporta como busca de custo uniforme)."""
-
-    def calcular(self, estado) -> int:
-        return 0
 
 
 class HeuristicaInconsistente(Heuristica):
@@ -28,13 +22,6 @@ class HeuristicaInconsistente(Heuristica):
         if estado.posicao_vazia() % 2 == 0:
             return self._manhattan.calcular(estado)
         return 0
-
-
-def _aplicar(estado, acoes):
-    """Aplica as ações ao estado e retorna o estado final."""
-    for acao in acoes:
-        estado = dict(estado.sucessores())[acao]
-    return estado
 
 
 @pytest.fixture(name="otimos", scope="module")
@@ -64,7 +51,7 @@ def test_custo_igual_ao_da_bfs(fabrica, quantidade, otimos):
         resultado = AEstrela(fabrica()).resolver(estado)
         assert resultado.encontrou_solucao
         assert resultado.tamanho_caminho() == otimos[semente]
-        assert _aplicar(estado, resultado.acoes).eh_objetivo()
+        assert aplicar(estado, resultado.acoes).eh_objetivo()
 
 
 def test_manhattan_expande_menos_ou_igual_que_pecas_fora_do_lugar():
@@ -85,14 +72,14 @@ def test_estado_mais_dificil_31_movimentos():
     estado = Estado.de_string("867254301")
     resultado = AEstrela(DistanciaManhattan()).resolver(estado)
     assert resultado.tamanho_caminho() == 31
-    assert _aplicar(estado, resultado.acoes).eh_objetivo()
+    assert aplicar(estado, resultado.acoes).eh_objetivo()
 
 
 def test_estado_inicial_igual_ao_objetivo():
     """Caminho vazio, sem expansões e com a raiz contada como gerada."""
     resultado = AEstrela(DistanciaManhattan()).resolver(Estado(Estado.OBJETIVO_JOGO))
     assert resultado.encontrou_solucao
-    assert resultado.acoes == []
+    assert not resultado.acoes
     assert resultado.nos_expandidos == 0
     assert resultado.nos_gerados == 1
 

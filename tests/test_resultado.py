@@ -3,6 +3,7 @@ Testes da classe Resultado.
 """
 
 import pytest
+
 from src.resultado import Resultado, StatusBusca
 
 
@@ -34,13 +35,15 @@ def test_tamnho_caminho():
 
 def test_resumo():
     """Verifica a formatação do resumo quando uma solução é encontrada."""
-    resultado = Resultado("A* (Manhattan)", True, ["cima"] * 12, 45, 80, 0.0021)
+    resultado = Resultado(
+        "A* (Manhattan)", True, ["cima"] * 12, 45, 80, 0.0021, fronteira_maxima=30
+    )
     texto_resumo = resultado.resumo()
     assert "A* (Manhattan)" in texto_resumo
-    assert "Solução com 12 ações de movimento." in texto_resumo
+    assert "Solução com 12 movimentos." in texto_resumo
     assert "expandidos: 45" in texto_resumo
     assert "gerados: 80" in texto_resumo
-    assert "fronteira máx.: 0" in texto_resumo
+    assert "fronteira máx.: 30" in texto_resumo
     assert "tempo: 0.0021 s" in texto_resumo
 
 

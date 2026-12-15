@@ -2,6 +2,8 @@
 Interface de terminal.
 """
 
+from collections.abc import Callable
+
 from src.busca import AEstrela, AlgoritmoBusca, BuscaLargura
 from src.comparador import Comparador
 from src.estado import Estado
@@ -12,7 +14,12 @@ from src.resultado import Resultado, StatusBusca
 class InterfaceTerminal:
     """Interação com o usuário via terminal (entrada e saída injetáveis para testes)."""
 
-    def __init__(self, algoritmos=None, entrada=None, saida=print):
+    def __init__(
+        self,
+        algoritmos: list[AlgoritmoBusca] | None = None,
+        entrada: Callable[[str], str] | None = None,
+        saida: Callable[[str], None] = print,
+    ) -> None:
         self._algoritmos = (
             list(algoritmos)
             if algoritmos
@@ -25,9 +32,10 @@ class InterfaceTerminal:
         self._entrada = entrada if entrada is not None else input
         self._saida = saida
 
-    def ler_estado(self) -> Estado:
+    def ler_estado(self) -> Estado | None:
         """
         Lê o estado inicial (9 dígitos, 0 = vazio) ou gera um aleatório com 'a'.
+        Retorna None se o usuário digitar 's' (sair).
         Entradas inválidas e estados insolúveis são recusados antes da busca.
         """
         while True:
@@ -39,7 +47,7 @@ class InterfaceTerminal:
                 estado = Estado.gerar_estado_aleatorio()
                 self._saida(f"Estado gerado:\n{estado}")
                 return estado
-            elif texto.lower() == "s":
+            if texto.lower() == "s":
                 return None
             try:
                 estado = Estado.de_string(texto)
@@ -92,27 +100,28 @@ class InterfaceTerminal:
         """Mostra uma tabela comparando as métricas dos algoritmos."""
         cabecalho = [
             "Algoritmo",
-            "Status",
             "Movimentos",
             "Expandidos",
             "Gerados",
             "Fronteira máx.",
             "Tempo (s)",
+            "Status",
         ]
         linhas = [
             [
                 r.algoritmo,
-                r.status.value,
                 str(r.tamanho_caminho()) if r.encontrou_solucao else "-",
                 str(r.nos_expandidos),
                 str(r.nos_gerados),
                 str(r.fronteira_maxima),
                 f"{r.tempo_execucao:.4f}",
+                r.status.value,
             ]
             for r in resultados
         ]
         larguras = [
-            max(len(linha[i]) for linha in [cabecalho] + linhas) for i in range(7)
+            max(len(linha[i]) for linha in [cabecalho] + linhas)
+            for i in range(len(cabecalho))
         ]
 
         def formatar(linha):
@@ -128,7 +137,7 @@ class InterfaceTerminal:
         while True:
             estado = self.ler_estado()
 
-            if not estado:
+            if estado is None:
                 return
 
             algoritmo = self.escolher_algoritmo()

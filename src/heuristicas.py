@@ -1,23 +1,25 @@
 """
-Interface para heurísticas.
+Heurísticas do quebra-cabeça de 8 peças.
 """
 
 from abc import ABC, abstractmethod
 from src.estado import Estado
 
+
 class Heuristica(ABC):
     """Classe abstrata para heurísticas."""
 
     @abstractmethod
-    def calcular(self, estado) -> int:
+    def calcular(self, estado: Estado) -> int:
         """Retorna o valor da heurística para o estado fornecido."""
 
     def nome(self) -> str:
         """Nome da heurística."""
         return type(self).__name__
 
+
 class PecasForaDoLugar(Heuristica):
-    """Heurística que conta quantas peças estão fora da posição objetivo (h1)."""
+    """h1: número de peças (exceto o vazio) fora do lugar. Admissível e consistente."""
 
     def calcular(self, estado: Estado) -> int:
         return sum(
@@ -29,7 +31,8 @@ class PecasForaDoLugar(Heuristica):
 
 class DistanciaManhattan(Heuristica):
     """
-    Heurística que calcula a soma das distâncias de Manhattan de cada peça até o objetivo (h2).
+    h2: soma das distâncias de Manhattan de cada peça (exceto o vazio) até o objetivo.
+    Admissível, consistente e dominante sobre h1.
     """
 
     def __init__(self):

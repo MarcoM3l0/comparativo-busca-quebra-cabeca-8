@@ -6,13 +6,7 @@ import pytest
 
 from src.busca import AlgoritmoBusca
 from src.heuristicas import Heuristica
-
-
-class HeuristicaZero(Heuristica):
-    """Implementação concreta mínima de Heuristica para testes."""
-
-    def calcular(self, estado) -> int:
-        return 0
+from tests.auxiliares import HeuristicaZero
 
 
 class BuscaFalsa(AlgoritmoBusca):

@@ -1,31 +1,10 @@
 """Testes da BuscaLargura (BFS)."""
 
-import random
-
 import pytest
 
 from src.busca import BuscaLargura
 from src.estado import Estado
-
-OPOSTA = {"cima": "baixo", "baixo": "cima", "esquerda": "direita", "direita": "esquerda"}
-
-
-def _aplicar(estado, acoes):
-    """Aplica a sequência de ações ao estado e retorna o estado final."""
-    for acao in acoes:
-        estado = dict(estado.sucessores())[acao]
-    return estado
-
-
-def _a_k_passos(passos, semente):
-    """Estado a `passos` movimentos do objetivo (ótimo para passos <= 5)."""
-    gerador = random.Random(semente)
-    estado = Estado(Estado.OBJETIVO_JOGO)
-    ultima = None
-    for _ in range(passos):
-        opcoes = [(a, s) for a, s in estado.sucessores() if a != OPOSTA.get(ultima)]
-        ultima, estado = gerador.choice(opcoes)
-    return estado
+from tests.auxiliares import aplicar, estado_a_k_passos
 
 
 def test_nome():
@@ -50,10 +29,10 @@ def test_solucao_em_2_movimentos():
 def test_solucao_em_n_movimentos_conhecidos(passos):
     """Estados a k <= 5 movimentos têm solução ótima de exatamente k ações."""
     for semente in range(10):
-        estado = _a_k_passos(passos, semente)
+        estado = estado_a_k_passos(passos, semente)
         resultado = BuscaLargura().resolver(estado)
         assert resultado.tamanho_caminho() == passos
-        assert _aplicar(estado, resultado.acoes).eh_objetivo()
+        assert aplicar(estado, resultado.acoes).eh_objetivo()
 
 
 def test_estado_mais_dificil_31_movimentos():
@@ -61,7 +40,7 @@ def test_estado_mais_dificil_31_movimentos():
     estado = Estado.de_string("867254301")
     resultado = BuscaLargura().resolver(estado)
     assert resultado.tamanho_caminho() == 31
-    assert _aplicar(estado, resultado.acoes).eh_objetivo()
+    assert aplicar(estado, resultado.acoes).eh_objetivo()
 
 
 def test_estado_inicial_igual_ao_objetivo():
@@ -79,7 +58,7 @@ def test_acoes_levam_ao_objetivo_em_instancias_aleatorias():
         estado = Estado.gerar_estado_aleatorio(semente=semente)
         resultado = BuscaLargura().resolver(estado)
         assert resultado.encontrou_solucao
-        assert _aplicar(estado, resultado.acoes).eh_objetivo()
+        assert aplicar(estado, resultado.acoes).eh_objetivo()
 
 
 def test_rejeita_insoluvel():
