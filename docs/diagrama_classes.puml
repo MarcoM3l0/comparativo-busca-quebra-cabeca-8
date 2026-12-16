@@ -17,29 +17,35 @@ left to right direction
 package "Modelo do problema" {
 
   class Estado {
-    - tabuleiro : tuple[int]
-    + {static} OBJETIVO : tuple[int]
+    - _tabuleiro : tuple[int, ...]
+    + {static} OBJETIVO_JOGO : tuple[int, ...]
+    + {static} TAMANHO_TABULEIRO : int
+    + {static} LADO_TABULEIRO : int
+    + {static} MOVIMENTACAOES : dict[str, tuple[int, int]]
     --
-    + Estado(tabuleiro : tuple[int])
-    + {static} aleatorio() : Estado
+    + Estado(tabuleiro : Iterable[int])
+    + tabuleiro() : tuple[int, ...]
+    + {static} de_string(texto : str) : Estado
+    + {static} gerar_estado_aleatorio(semente : int | None = None) : Estado
     + posicao_vazia() : int
     + sucessores() : list[tuple[str, Estado]]
     + eh_objetivo() : bool
     + eh_solucionavel() : bool
-    + __eq__(outro : Estado) : bool
+    + __eq__(outro : object) : bool
     + __hash__() : int
     + __str__() : str
   }
 
   class No {
     + estado : Estado
-    + pai : No
-    + acao : str
-    + custo_g : int
+    + pai : No | None
+    + acao : str | None
+    + custo_caminho : int
     --
-    + No(estado, pai, acao, custo_g)
-    + caminho_de_acoes() : list[str]
-    + caminho_de_estados() : list[Estado]
+    + No(estado : Estado, pai : No | None = None, acao : str | None = None, custo_caminho : int = 0)
+    - _caminho_nos() : list[No]
+    + caminho_acoes() : list[str]
+    + caminho_estados() : list[Estado]
   }
 }
 
@@ -56,6 +62,7 @@ package "Heurísticas" {
   }
 
   class DistanciaManhattan {
+    + DistanciaManhattan()
     + calcular(estado : Estado) : int
   }
 }
@@ -64,54 +71,106 @@ package "Heurísticas" {
 package "Algoritmos de busca" {
 
   abstract class AlgoritmoBusca {
-    # nos_expandidos : int
-    # nos_gerados : int
+    # _limite_nos : int | None
+    # _limite_tempo : float | None
+    # _inicio_busca : float
+    # _motivo_interrupcao : str | None
+    # _nos_expandidos : int
+    # _nos_gerados : int
+    # _fronteira_maxima : int
     --
+    + AlgoritmoBusca(limite_nos : int | None = None, limite_tempo : float | None = None)
     + resolver(inicial : Estado) : Resultado
-    # {abstract} _buscar(inicial : Estado) : No
+    # {abstract} _buscar(inicial : Estado) : No | None
     # _reiniciar_contadores() : void
+    # _limite_atingido() : bool
     + {abstract} nome() : str
   }
 
   class BuscaLargura {
-    # _buscar(inicial : Estado) : No
+    # _buscar(inicial : Estado) : No | None
     + nome() : str
   }
 
   class AEstrela {
-    - heuristica : Heuristica
+    - _heuristica : Heuristica
     --
-    + AEstrela(heuristica : Heuristica)
-    # _buscar(inicial : Estado) : No
+    + AEstrela(heuristica : Heuristica, limite_nos : int | None = None, limite_tempo : float | None = None)
+    # _buscar(inicial : Estado) : No | None
     + nome() : str
   }
 }
 
-' RESULTADO
-class Resultado {
-  + algoritmo : str
-  + encontrou_solucao : bool
-  + acoes : list[str]
-  + nos_expandidos : int
-  + nos_gerados : int
-  + tempo_segundos : float
-  --
-  + tamanho_caminho() : int
-  + resumo() : str
+' RESULTADO E COMPARAÇÃO
+package "Resultado e comparação" {
+
+  enum StatusBusca {
+    CONCLUIDA
+    SEM_SOLUCAO
+    INTERROMPIDA
+  }
+
+  class Resultado {
+    + status : StatusBusca
+    + motivo_interrupcao : str | None
+    + algoritmo : str
+    + encontrou_solucao : bool
+    + acoes : list[str]
+    + nos_expandidos : int
+    + nos_gerados : int
+    + tempo_execucao : float
+    + fronteira_maxima : int
+    --
+    + Resultado(...)
+    + tamanho_caminho() : int
+    + resumo() : str
+  }
+
+  class Comparador {
+    - _algoritmos : list[AlgoritmoBusca]
+    --
+    + Comparador(algoritmos : list[AlgoritmoBusca])
+    + algoritmos() : list[AlgoritmoBusca]
+    + comparar(estado : Estado) : list[Resultado]
+    + comparar_instancias(estados : list[Estado]) : list[list[Resultado]]
+  }
+}
+
+' INSTÂNCIAS EXPERIMENTAIS
+package "Instâncias experimentais" {
+
+  class Instancia {
+    + indice : int
+    + estado : Estado
+    + profundidade_otima : int
+    + grupo : str
+    --
+    + texto() : str
+  }
+
+  class GeradorInstancias {
+    - _semente : int
+    --
+    + GeradorInstancias(semente : int = 42)
+    - _agrupar() : dict[int, list[Estado]]
+    + distribuicao() : dict[int, int]
+    + amostrar(profundidade : int, quantidade : int) : list[Instancia]
+  }
 }
 
 ' INTERFACE
 class InterfaceTerminal {
-  - algoritmos : list[AlgoritmoBusca]
+  - _algoritmos : list[AlgoritmoBusca]
+  - _entrada : Callable[[str], str]
+  - _saida : Callable[[str], None]
   --
-  + executar() : void
-  + ler_estado() : Estado
-  + escolher_algoritmo() : AlgoritmoBusca
-  + exibir_solucao(inicial : Estado, r : Resultado) : void
+  + InterfaceTerminal(algoritmos : list[AlgoritmoBusca] | None = None, entrada : Callable | None = None, saida : Callable = print)
+  + ler_estado() : Estado | None
+  + escolher_algoritmo() : AlgoritmoBusca | None
+  + exibir_solucao(inicial : Estado, resultado : Resultado) : void
   + exibir_comparativo(resultados : list[Resultado]) : void
+  + executar() : void
 }
-
-
 
 ' RELACIONAMENTOS
 
@@ -125,26 +184,34 @@ AlgoritmoBusca <|-- AEstrela
 No "1" *-- "1" Estado : representa
 No "0..1" o-- "0..1" No : pai
 AEstrela "1" o-- "1" Heuristica : usa
+Resultado "1" *-- "1" StatusBusca : status
+Comparador "1" o-- "1..*" AlgoritmoBusca : executa
 InterfaceTerminal "1" o-- "1..*" AlgoritmoBusca : disponibiliza
+Instancia "1" *-- "1" Estado : estado
 
 ' Dependências
 AlgoritmoBusca ..> No : cria e expande
 AlgoritmoBusca ..> Resultado : produz
+Comparador ..> Estado : avalia
+Comparador ..> Resultado : retorna
 Heuristica ..> Estado : avalia
+GeradorInstancias ..> Instancia : gera
+GeradorInstancias ..> AEstrela : rotula profundidade
+InterfaceTerminal ..> Comparador : compara todos
 InterfaceTerminal ..> Estado : lê e exibe
 InterfaceTerminal ..> Resultado : exibe
 
 note bottom of AlgoritmoBusca
   **Template Method:** resolver() valida a
   solvabilidade, zera os contadores, mede o
-  tempo e chama _buscar(), que cada
-  subclasse implementa. Retorna um Resultado.
+  tempo e chama _buscar(), respeitando
+  limite_nos e limite_tempo. Retorna Resultado.
 end note
 
 note bottom of Heuristica
-  Admissível: nunca superestima o custo real
-  até o objetivo, o que garante que o A*
-  encontre a solução ótima.
+  Admissível e consistente: nunca superestima
+  o custo real até o objetivo, garantindo que
+  o A* encontre a solução ótima.
 end note
 
 @enduml
