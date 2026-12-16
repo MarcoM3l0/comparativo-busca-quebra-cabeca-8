@@ -1,0 +1,22 @@
+profundidade,algoritmo,n_total,n_concluidas,n_interrompidas,pct_interrompidas
+5,BFS,20,20,0,0.0
+5,A* (PecasForaDoLugar),20,20,0,0.0
+5,A* (DistanciaManhattan),20,20,0,0.0
+10,BFS,20,20,0,0.0
+10,A* (PecasForaDoLugar),20,20,0,0.0
+10,A* (DistanciaManhattan),20,20,0,0.0
+15,BFS,20,20,0,0.0
+15,A* (PecasForaDoLugar),20,20,0,0.0
+15,A* (DistanciaManhattan),20,20,0,0.0
+20,BFS,20,0,20,100.0
+20,A* (PecasForaDoLugar),20,20,0,0.0
+20,A* (DistanciaManhattan),20,20,0,0.0
+25,BFS,20,0,20,100.0
+25,A* (PecasForaDoLugar),20,0,20,100.0
+25,A* (DistanciaManhattan),20,20,0,0.0
+30,BFS,3,0,3,100.0
+30,A* (PecasForaDoLugar),3,0,3,100.0
+30,A* (DistanciaManhattan),3,3,0,0.0
+31,BFS,2,0,2,100.0
+31,A* (PecasForaDoLugar),2,0,2,100.0
+31,A* (DistanciaManhattan),2,2,0,0.0

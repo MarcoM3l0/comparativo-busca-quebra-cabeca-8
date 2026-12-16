@@ -2,20 +2,13 @@
 Testes das heurísticas PecasForaDoLugar e DistanciaManhattan.
 """
 
-import random
 from collections import deque
 
 import pytest
 
 from src.estado import Estado
 from src.heuristicas import DistanciaManhattan, PecasForaDoLugar
-
-OPOSTA = {
-    "cima": "baixo",
-    "baixo": "cima",
-    "esquerda": "direita",
-    "direita": "esquerda",
-}
+from tests.auxiliares import estado_a_k_passos
 
 
 @pytest.fixture(name="h1")
@@ -28,17 +21,6 @@ def fixture_h1():
 def fixture_h2():
     """Instância de DistanciaManhattan."""
     return DistanciaManhattan()
-
-
-def _caminho_sem_retrocesso(passos, semente):
-    """Gera um estado a `passos` movimentos do objetivo, sem desfazer movimentos."""
-    gerador = random.Random(semente)
-    estado = Estado(Estado.OBJETIVO_JOGO)
-    ultima = None
-    for _ in range(passos):
-        opcoes = [(a, s) for a, s in estado.sucessores() if a != OPOSTA.get(ultima)]
-        ultima, estado = gerador.choice(opcoes)
-    return estado
 
 
 # Valores calculados à mão: (tabuleiro, h1, h2)
@@ -92,7 +74,7 @@ def test_admissibilidade_distancia_conhecida(h1, h2, passos):
     (o menor ciclo do espaço de estados tem 12 movimentos), logo h*(n) = k.
     """
     for semente in range(50):
-        estado = _caminho_sem_retrocesso(passos, semente)
+        estado = estado_a_k_passos(passos, semente)
         assert h1.calcular(estado) <= passos
         assert h2.calcular(estado) <= passos
 
@@ -128,3 +110,13 @@ def test_admissibilidade_completa(h1, h2, distancias_otimas):
         valor_h1 = h1.calcular(estado)
         valor_h2 = h2.calcular(estado)
         assert valor_h1 <= valor_h2 <= custo_real
+
+
+def test_consistencia_completa(h1, h2, distancias_otimas):
+    """h(n) <= 1 + h(n') para todo estado alcançável n e todo sucessor n'."""
+    valores_h1 = {estado: h1.calcular(estado) for estado in distancias_otimas}
+    valores_h2 = {estado: h2.calcular(estado) for estado in distancias_otimas}
+    for estado in distancias_otimas:
+        for _, filho in estado.sucessores():
+            assert valores_h1[estado] <= 1 + valores_h1[filho]
+            assert valores_h2[estado] <= 1 + valores_h2[filho]

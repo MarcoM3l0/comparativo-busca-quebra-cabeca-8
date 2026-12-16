@@ -1,0 +1,16 @@
+id_instancia,profundidade,algoritmo,status,custo,expandidos,gerados,fronteira,tempo_s
+101,31,BFS,concluida,31,181410,181440,25136,3.943796
+101,31,A* (PecasForaDoLugar),concluida,31,121527,146153,25973,5.020999
+101,31,A* (DistanciaManhattan),concluida,31,6744,10398,3551,0.26387
+102,31,BFS,concluida,31,181347,181439,25134,2.832602
+102,31,A* (PecasForaDoLugar),concluida,31,121528,146155,25973,4.434905
+102,31,A* (DistanciaManhattan),concluida,31,6744,10396,3549,0.149377
+103,30,BFS,concluida,30,181191,181438,24049,2.802919
+103,30,A* (PecasForaDoLugar),concluida,30,93293,119184,25361,2.947674
+103,30,A* (DistanciaManhattan),concluida,30,2821,4362,1517,0.094584
+104,30,BFS,concluida,30,180873,181370,24048,2.422247
+104,30,A* (PecasForaDoLugar),concluida,30,102532,129304,26190,3.018009
+104,30,A* (DistanciaManhattan),concluida,30,3021,4700,1656,0.066278
+105,30,BFS,concluida,30,180701,181315,24048,2.624253
+105,30,A* (PecasForaDoLugar),concluida,30,92584,117853,24890,2.539525
+105,30,A* (DistanciaManhattan),concluida,30,3995,6206,2175,0.098851

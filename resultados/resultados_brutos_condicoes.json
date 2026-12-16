@@ -1,0 +1,13 @@
+{
+  "data_hora": "2026-12-15T17:08:55",
+  "python": "3.13.5",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "processador": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "limite_nos": 200000,
+  "repeticoes": 3,
+  "por_celula": null,
+  "instancias_arquivo": "resultados\\instancias.csv",
+  "instancias_sha256": "7d8a9ef9c3399cdbe60b5cbf338a769d1bb2737f8709579cff3c487cf8fe0f85",
+  "commit": "5cfa1d4",
+  "arvore_limpa": false
+}
